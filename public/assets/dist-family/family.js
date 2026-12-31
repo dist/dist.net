@@ -26,7 +26,11 @@
  matchMedia('(max-width:850px)').addEventListener('change',()=>show(false))
  document.documentElement.classList.add('dc-js')
  const legacy=()=>{
-   if(document.body.classList.contains('dc-net-home')&&/^#(canvas|touch|gestures|joy|trainer|change|peppering)-film$/.test(location.hash)){
+   if(location.hash==='#trainer-film' && (document.body.classList.contains('dc-net-home') || document.body.dataset.dist==='films')){
+     location.replace('https://dist.org/understanding/student-trainer/')
+     return
+   }
+   if(document.body.classList.contains('dc-net-home')&&/^#(canvas|touch|gestures|joy|change|peppering)-film$/.test(location.hash)){
     location.replace('/the/'+location.hash)
    }
  }
