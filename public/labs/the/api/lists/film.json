@@ -1,0 +1,22 @@
+{
+  "id": "film",
+  "title": "Inside a film",
+  "topics": [
+    {
+      "id": "last-light",
+      "title": "Last Light"
+    },
+    {
+      "id": "selective-undo",
+      "title": "Selective undo"
+    },
+    {
+      "id": "return-point",
+      "title": "A place to return to"
+    },
+    {
+      "id": "edit-history",
+      "title": "A record of changes"
+    }
+  ]
+}

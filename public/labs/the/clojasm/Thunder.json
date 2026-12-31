@@ -1,0 +1,15 @@
+{
+  "format": "clojasm-cab-1",
+  "notes": [
+    {
+      "book": "last-light",
+      "path": "story",
+      "topic": "timing",
+      "label": "Story / Opening mark",
+      "cue": 8000,
+      "time": 1798605720000,
+      "kind": "mark",
+      "annotation": "Thunder first. Then the lake."
+    }
+  ]
+}

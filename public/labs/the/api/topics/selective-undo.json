@@ -1,0 +1,53 @@
+{
+  "id": "selective-undo",
+  "title": "Selective undo",
+  "question": "How do you take back just one decision?",
+  "notes": [
+    {
+      "by": "Film editor",
+      "body": "Keep the title and the timing. Reverse only the change to the picture. I can compare both cuts without rebuilding the second one from scratch."
+    },
+    {
+      "by": "Programmer",
+      "body": "Petal count and hue are independent. But if two changes touch the same number, reversing the first could invent a value I never wrote. That’s when the editor should ask."
+    }
+  ],
+  "links": [
+    {
+      "id": "edit-history",
+      "title": "A record of changes"
+    },
+    {
+      "id": "rose-window",
+      "title": "The rose window"
+    }
+  ],
+  "source": {
+    "label": "Follow the selective undo study",
+    "url": "https://github.com/dist/development/issues/2"
+  },
+  "backlinks": [
+    {
+      "id": "last-light",
+      "title": "Last Light"
+    },
+    {
+      "id": "rose-window",
+      "title": "The rose window"
+    },
+    {
+      "id": "edit-history",
+      "title": "A record of changes"
+    }
+  ],
+  "lists": [
+    {
+      "id": "film",
+      "title": "Inside a film"
+    },
+    {
+      "id": "code",
+      "title": "Inside a program"
+    }
+  ]
+}

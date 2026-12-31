@@ -1,0 +1,8 @@
+{:lists [{:id "trip" :title "Trip" :topics ["cab-001"]}
+         {:id "film" :title "Film" :topics ["cab-001"]}]
+ :topics [
+  {:id "cab-001" :title "Story / Opening mark · 8.000 s"
+   :question "What belongs at this point in Last Light?"
+   :notes [{:by "Clojasm Cab" :body "Thunder first. Then the lake."}
+           {:by "Captured UTC" :body "2026-12-30T04:42:00.000Z"}]
+   :links []}]}

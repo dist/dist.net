@@ -1,0 +1,45 @@
+{
+  "id": "rose-window",
+  "title": "The rose window",
+  "question": "Can you keep a new color when you change your mind about the shape?",
+  "notes": [
+    {
+      "by": "Programmer",
+      "body": "Start with twelve petals. Reduce them to eight, then change the hue from 218 to 32. Restore the twelve petals. The new color should survive."
+    },
+    {
+      "by": "Reader",
+      "body": "I can see the petals in the drawing. Show me the expression that made them so I can trace the picture back to the program."
+    }
+  ],
+  "links": [
+    {
+      "id": "selective-undo",
+      "title": "Selective undo"
+    },
+    {
+      "id": "edit-history",
+      "title": "A record of changes"
+    }
+  ],
+  "source": {
+    "label": "Read about Rite Table",
+    "url": "https://github.com/dist#the--the-human-experience"
+  },
+  "backlinks": [
+    {
+      "id": "selective-undo",
+      "title": "Selective undo"
+    },
+    {
+      "id": "return-point",
+      "title": "A place to return to"
+    }
+  ],
+  "lists": [
+    {
+      "id": "code",
+      "title": "Inside a program"
+    }
+  ]
+}

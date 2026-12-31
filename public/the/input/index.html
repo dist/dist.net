@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b0f1b">
+  <title>THE · Everything is a language</title>
+  <link rel="icon" href="../../assets/icon.svg">
+  <link rel="stylesheet" href="input.css">
+  <script src="language.js" defer></script>
+  <script src="input.js" defer></script>
+<style data-dist-tools>@media screen{
+ header:first-of-type{box-shadow:inset 0 -2px 0 transparent;background-image:linear-gradient(90deg,#8be4ff 0%,#8be4ff 9%,#fd9286 9%,#fd9286 13%,transparent 13%,transparent 15%,#fd9286 15%,#fd9286 16%,transparent 16%);background-repeat:no-repeat;background-size:100% 3px;background-position:left bottom}
+ header:first-of-type :is(.wordmark,.brand,.logo)>:is(strong,b,small),header:first-of-type>b{letter-spacing:-.04em}
+ header:first-of-type :is(.logo,.brand,.wordmark){text-underline-offset:4px}
+ header:first-of-type :is(a,button):focus-visible{outline-offset:2px}
+ }</style></head>
+<body>
+  <header>
+    <div class="brand" aria-label="THE"><svg id="emblem" viewBox="0 0 48 48" aria-hidden="true"></svg>THE<span>.</span></div>
+    <button type="button" id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.6Q6 2.9 7.6 3.8L20 11Q21.5 12 20 13L7.6 20.2Q6 21.1 6 19.4Z"/></svg><span>Play demo</span></button>
+  </header>
+  <main>
+    <h1>Everything is a <em>language.</em></h1>
+    <section id="box" aria-label="Adaptive typing preview" data-mode="clj">
+      <div class="rail">
+        <label class="mode" title="Choose a language or let THE detect it">
+          <span class="lamp" aria-hidden="true"></span>
+          <span id="language">Clojure</span><span id="auto">Auto</span>
+          <svg aria-hidden="true" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg>
+          <select id="choice" aria-label="Input language">
+            <option value="auto">Detect automatically</option>
+            <option value="en">English</option>
+            <option value="clj">Clojure</option>
+            <option value="math">Math</option>
+            <option value="text">Plain text</option>
+          </select>
+        </label>
+        <span id="hint"></span>
+      </div>
+      <div class="line">
+        <div id="editor">
+          <div id="ink" aria-hidden="true"><span id="glyphs"></span></div>
+          <input type="text" id="user" aria-label="Type a sentence, a Clojure form or a math expression" aria-describedby="feedback" maxlength="600" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="What’s on your mind?" value="(* 6 (+ 3 4))">
+        </div>
+        <output id="answer" for="user" hidden></output>
+        <button type="button" id="clear" title="Clear" aria-label="Clear input"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+      </div>
+      <span class="sr" id="feedback" role="status"></span>
+    </section>
+    <nav aria-label="Load an example">
+      <span>Try</span>
+      <button data-example="en"><span aria-hidden="true">Aa</span>English</button>
+      <button data-example="clj"><span aria-hidden="true">(λ)</span>Clojure</button>
+      <button data-example="math"><span aria-hidden="true">∑</span>Math</button>
+    </nav>
+  </main>
+</body>
+</html>

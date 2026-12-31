@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Joseph Wyman Moore · Naughty or Nice · UGLY Wiki</title>
+<meta name="description" content="Joe Moore’s work in Indianapolis, from broadband field crews and municipal Wi-Fi to open software, stories and a shopping cart with a questionable trajectory.">
+<meta name="theme-color" content="#103f34">
+<link rel="canonical" href="https://ugly.media/wiki/joe/">
+<meta property="og:title" content="Joseph Wyman Moore · UGLY Wiki"><meta property="og:image" content="https://ugly.media/wiki/assets/p0.webp">
+<meta property="og:description" content="Field notes, working software and the case of the runaway shopping cart.">
+<link rel="icon" href="../assets/book.svg"><link rel="stylesheet" href="profile.css">
+<link rel="preload" href="../assets/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<script defer src="profile.js"></script>
+<style>
+#reel{display:grid;grid-template-columns:1fr minmax(225px,30%);align-items:center;gap:clamp(28px,5vw,70px);padding:36px 0;border-bottom:1px solid var(--line)}
+#reel h2{margin:12px 0 18px}#reel p{margin:12px 0}#reel details{margin-top:20px;font-size:15px}#reel video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:12px;background:#041619}
+@media(max-width:680px){#reel{display:flex;flex-direction:column;gap:20px;padding:24px 0}#reel video{width:min(100%,300px)}}
+@media print{#reel,#detour{display:none}}
+</style>
+<style data-dist-tools>@media screen{
+ header:first-of-type{box-shadow:inset 0 -2px 0 transparent;background-image:linear-gradient(90deg,#c94a3c 0%,#c94a3c 9%,#fdb64f 9%,#fdb64f 13%,transparent 13%,transparent 15%,#fdb64f 15%,#fdb64f 16%,transparent 16%);background-repeat:no-repeat;background-size:100% 3px;background-position:left bottom}
+ header:first-of-type :is(.wordmark,.brand,.logo)>:is(strong,b,small),header:first-of-type>b{letter-spacing:-.04em}
+ header:first-of-type :is(.logo,.brand,.wordmark){text-underline-offset:4px}
+ header:first-of-type :is(a,button):focus-visible{outline-offset:2px}
+ }</style></head>
+<body>
+<header><nav class="wrap"><a href="https://ugly.media/" class="brand"><img width="36" height="34" src="../assets/book.svg" alt="">UGLY <i>Wiki</i></a>
+<a href="?path=field#work" data-path="field">Work</a><a href="?path=film#work" data-path="film">Story</a><a href="#hearing">The hearing</a><button hidden id="print"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 13h12v8H6z"/></svg> Print profile</button></nav></header>
+<main class="wrap">
+<section class="profile">
+<div class="portrait"><img width="300" height="300" alt="Illustration of Joe in a black cap" src="../assets/p0.webp"></div>
+<div><p class="label">Santa’s Naughty or Nice List <span>✦</span> 001</p>
+<h1>Joseph Wyman Moore</h1>
+<p class="byline">Indianapolis, Indiana <span>·</span> <a href="https://github.com/somejwm">@somejwm</a></p>
+<p class="intro">I’ve worked on both ends of a service call. I’ve been the technician looking for a cable leak and the programmer writing the software to get the reading to the crew.</p>
+</div></section>
+<section id="reel" aria-labelledby="reel-title">
+<div class="reel-note"><p class="label">UGLY Media × DIST &nbsp; · &nbsp; 30 seconds</p>
+<h2 id="reel-title">Central State</h2>
+<p>Two technicians pull the plug. The terminal still remembers them.</p>
+<p>That part’s fiction. The ghost hunts and the Wi-Fi job were mine. See where the two paths meet below.</p>
+<a class="ref" href="#work">Try both paths</a><a class="ref" href="#detour">My 2014 detour</a>
+<details><summary>Film credits and sources</summary>
+<p>UGLY Media and DIST used Endlist and THE Live. The equipment room is an AI-generated dramatization. The technician dialogue appears on screen, with an original score and sound effects.</p>
+<p>Building photograph and floor plan from the <a href="https://www.loc.gov/item/in0058/">Library of Congress, Historic American Buildings Survey IN-69</a>. The animated wiring route is illustrative.</p>
+</details></div>
+<video controls playsinline preload="none" width="1080" height="1920" poster="/labs/the/art/central.jpg" aria-label="Central State, a 30-second comedy short" src="/labs/the/films/Central-State-Final.mp4"><a href="/labs/the/films/Central-State-Final.mp4">Watch the reel</a></video>
+</section>
+<section id="work">
+<div class="rowtitle"><h2>Work you can follow</h2><button id="share" hidden>Copy profile link</button></div>
+<p id="status" role="status"></p>
+<div class="paths"><div class="label">THE &nbsp; / &nbsp; Endlist</div><h2>Central State</h2><p>Two paths through one place. Choose a path to see what led me here and where it took me.</p><div class="paths-btns"><a href="?path=field#work" data-path="field">Field work</a><a href="?path=film#work" data-path="film">Storytelling</a></div><div class="steps" aria-live="polite"></div></div><script type="application/json" id="routes">[{"id":"field","title":"Field work","topics":[{"id":"mftd","title":"MFTD"},{"id":"central-state","title":"Central State"},{"id":"the","title":"THE"}]},{"id":"film","title":"Storytelling","topics":[{"id":"stutz","title":"The Stutz"},{"id":"central-state","title":"Central State"},{"id":"birdie","title":"Birdie"}]}]</script><div class="record" id="mftd"><div class="role">Field engineering<small>Bright House Networks</small></div><div><h3>Getting a reading to the crew</h3><p>In Indiana, I led broadband technicians and trained coworkers on field equipment. For our signal leakage program, we connected meters to tablets. I built MFTD, a Windows service that let the tablet relay readings to the crew in real time.</p><a class="ref" href="https://github.com/somejwm/mftd">MFTD source code</a><a class="ref" href="https://github.com/somejwm/mftd/releases">Release history</a></div></div>
+<div class="record" id="stutz"><div class="role">Web development<small>Around 2006–2008</small></div><div><h3>The filmmaker across the hall</h3><p>I had an office in the Stutz for WhisperCanyon, my bath and body business. Dan Hall was across the hall. I worked on a website for his kids’ movie River Rats.</p></div></div>
+<div class="record" id="central-state"><div class="role">Municipal Wi-Fi<small>Indianapolis</small></div><div><h3>Back at Central State</h3><p>I went ghost hunting with friends at the old Central State Hospital several times. Later, I came back for work. I did rewiring and helped rebuild the area’s network for municipal Wi-Fi.</p><p>Dan Hall filmed part of River Rats right there. It took me years to put the film, the ghost hunts and my telecom work together.</p><small class="source">Joe’s recollection</small><a class="ref" href="https://townepost.com/indiana/north-indy/dan-hall-movies/">Dan on filming at Central State</a></div></div>
+<div class="record" id="the"><div class="role">Software design<small>DIST · THE</small></div><div><h3>Undo one decision</h3><p>Say you flip a shot of a lake upside down, then add a title. How do you fix the lake and keep the title? I’ve been exploring that question with an interactive editing demo.</p><a class="ref" href="https://dist.net/the/reversible/">Try the lake edit</a><a class="ref" href="https://dist.net/the/canvas/">Explore the canvas</a></div></div>
+<div class="record" id="birdie"><div class="role">Storytelling<small>DIST · UGLY Media</small></div><div><h3>A seat for your younger self</h3><p>Years later, Terri had an idea. What if her character Birdie could sit down with her childhood and teenage selves? Working on that story for DIST brought me right back to Dan’s office. He’d been making movies with his kids and the people around him. It was staring me in the face the whole time.</p><a class="ref" href="https://dist.org/birdie/">Read Birdie Through the Years</a></div></div>
+</section>
+<section class="story" id="detour" aria-labelledby="detour-title">
+<p class="label">DIST <span>✦</span> 2014</p>
+<h2 id="detour-title">A little vacation detour</h2>
+<p>In 2014, I was getting DIST off the ground when I met Nichole Tran. Then I took a little vacation detour.</p>
+<p>By “little,” I mean across the United States and around the world.</p>
+<p>There’s a question in <a href="https://github.com/dist/endlist#project-history">Endlist</a> that hits close to home. “Can a person follow a detour and come back to exactly the right place?”</p>
+<p>Well, here I am, back working on DIST.</p>
+</section>
+<section class="hearing" id="hearing">
+<p class="label">The hearing <span>✦</span> A scripted scene from The Gym</p>
+<h2>The shopping cart case</h2>
+<p>Three friends try to return their carts without walking through the rain. Joe celebrates a perfect shot. Then the camera cuts to the car that made the shot possible.</p>
+<div class="sides"><div><h3>Nice</h3><p>He returned the cart.</p></div><div><h3>Naughty</h3><p>He used a parked car as the backboard.</p></div></div>
+<details><summary>Read the North Pole hearing</summary>
+<p><b>Saint Dick</b> “You yelled ‘GOAL.’ At what point were you going to look for the owner?”</p>
+<p><b>Joe</b> “When she yelled back. I thought she was cheering. For about half a second.”</p>
+<p><b>Broddy</b> “You gave her the last line, Joe. Give her the first phone call, too.”</p>
+<p><b>Ruling on the sketch</b>  Mixed. Two points for the return. The body shop will be in touch.</p></details>
+</section>
+</main>
+<footer class="wrap"><p>Work and memories by Joe Moore. Project links open the work itself. The hearing is fictional. Built with <a href="https://github.com/dist/endlist">Endlist</a> for <a href="https://dist.net/the/">THE</a>.</p><a href="https://ugly.media/">UGLY Media ↗</a><a href="#top">Back to top ↑</a><span>ugly.media/wiki/joe/</span></footer>
+</body></html>

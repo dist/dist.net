@@ -1,0 +1,7 @@
+#labs.lab-strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;padding:42px 0;border-bottom:1px solid var(--dc-edge)}
+#labs.lab-strip a{display:block;text-decoration:none;color:#fafaff;font:600 clamp(23px,2vw,34px)/1.18 DCBody,sans-serif;letter-spacing:-.035em}
+#labs.lab-strip small{display:block;text-transform:uppercase;color:#b7aecf;font:600 11px/1.5 DCBody,sans-serif;letter-spacing:.12em;margin-bottom:9px}
+#labs.lab-strip span{color:#c6adff;margin-left:.4em;font-size:.74em}
+#labs.lab-strip a:not(:first-child){border-left:1px solid var(--dc-edge);padding-left:30px}
+#labs.lab-strip a:hover,#labs.lab-strip a:focus-visible{color:#c6adff}
+@media(max-width:720px){#labs.lab-strip{grid-template-columns:1fr;gap:18px;padding-block:32px}#labs.lab-strip a:not(:first-child){padding:16px 0 0;border:0;border-top:1px solid var(--dc-edge)}#labs.lab-strip span{float:right}}

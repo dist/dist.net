@@ -1,0 +1,185 @@
+/* Shared navigation and cross-links. Keep the existing app canvases independent. */
+html:has(body[data-dist]){scroll-padding-top:12px}
+body[data-dist] .dc-head{--dc-violet:#ffc16e}
+body.lab-body[data-dist=cells] main{padding:0;margin:0;width:auto}
+body.lab-body[data-dist=cells]{background:#180e1d}
+#android .choice{width:fit-content;max-width:100%}
+.nf-find{max-width:58ch;margin-bottom:26px;color:#eee2eb}
+.nf-find a{color:#ffc26f}
+.nf-example{margin-top:32px;max-width:43ch;line-height:1.55;color:#ede0ef}
+.nf-example a,.lab-body .words .release a{color:#ffca80;border-bottom:1px solid}
+.nf-phone{container-type:inline-size;background:#180e1d;border-radius:inherit;overflow:hidden;position:relative;min-height:520px;line-height:1.2}
+.nf-phone>div:first-child{display:flex;justify-content:space-between;align-items:center;padding:7cqw 6cqw;font-size:10cqw;letter-spacing:-.055em;font-weight:750}
+.nf-phone em{font-style:normal;color:#ffc672}
+.nf-phone small,.nf-phone span{font-size:4.1cqw;letter-spacing:.04em;font-weight:600;text-transform:uppercase;color:#ffcf8f;margin-left:auto}
+body.lab-body .nf-phone img{width:100%;height:68cqw;object-fit:cover}
+.nf-phone .nf-film{position:absolute;top:65cqw;left:7cqw;color:white;font:italic 500 13cqw/1 DistItalic,Georgia,serif;letter-spacing:-.05em;text-shadow:0 1px 12px #391614}
+.nf-phone .nf-ticks{height:5cqw;margin:7cqw 7cqw 3cqw;background:linear-gradient(90deg,transparent 35%,#180e1da8 35%),repeating-linear-gradient(90deg,#ffb562 0 1px,transparent 1px 2cqw)}
+.nf-phone span{padding:7cqw}
+.nf-phone .nf-note{padding:5cqw 6cqw;margin:7cqw;border-radius:6cqw;font-size:6cqw;background:#442a46;color:white}
+body[data-dist=library] .dc-head,body[data-dist=freight] .dc-head,body[data-dist=cells] .dc-head,body[data-dist=blueprint] .dc-head,body[data-dist=template] .dc-head{background:linear-gradient(#110716cf,transparent)}
+body[data-dist=home] .rating a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
+body[data-dist] .dc-line{border-bottom-color:#fff3}
+body[data-dist] .dc-head.dc-flow{background:#110b16}
+body[data-dist] .dc-foot{background:#100b14}
+body[data-dist] .dc-foot a:hover{color:#ffc068}
+body[data-dist] .dc-encore{background:var(--nf-dark,#1a0c19);border-top:1px solid #ffede633}
+body[data-dist] .dc-encore a{font-size:clamp(22px,2.42vw,46px);letter-spacing:-.055em}
+body[data-dist] .dc-encore a img{object-position:70% center;border-radius:50% 42% 50% 43%;aspect-ratio:1.22}
+body[data-dist] .dc-encore a small{font-size:clamp(10px,.76vw,13px);line-height:1.45;letter-spacing:.08em;color:#ffc693}
+body[data-dist] .dc-encore a+a small{color:#ecbafc}
+body[data-dist] .dc-encore a:hover{color:#fff}
+body[data-dist] .dc-secondary a{min-height:32px}
+body[data-dist] .dc-secondary{border-bottom:1px solid #ffffff15}
+body[data-dist] .dc-encore :focus-visible{outline:3px solid white;outline-offset:4px}
+.nf-cue,.nf-axis,.nf-monitor,#nf-path,.nf-mark{font:650 clamp(11px,.88vw,15px)/1.35 DCBody,Arial,sans-serif;letter-spacing:.112em;text-transform:uppercase}
+.nf-cue{display:flex;align-items:center;gap:12px;color:#ffbb72}
+.nf-cue:before{content:"";width:11px;height:11px;box-shadow:0 0 0 4px #ffac6436,inset 0 0 0 2px #ffc962;background:#f25731;border-radius:58% 40% 50% 43%}
+body .nf-hero,body .nf-banner{isolation:isolate;position:relative;background:#140414;color:#fff7ec}
+.nf-hero:before,.nf-banner:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#14041088 24%,#14041088 40%,transparent 63%),url(cell.webp) 66% center/cover no-repeat}
+.nf-hero>.dc-wrap{padding-block:clamp(142px,12vw,225px) clamp(88px,8vw,150px)}
+body[data-dist] .nf-hero h1,body[data-dist] .nf-banner h2,body[data-dist] #signal h2,body[data-dist] .nf-philosophy h2,body[data-dist] #android h2.nf-heading{
+ font:700 clamp(77px,8.7vw,166px)/.94 DCBody,Arial,sans-serif;letter-spacing:-.078em;text-transform:none;margin:.24em 0 .27em
+}
+body[data-dist] :is(.nf-hero,.nf-banner,#signal,.nf-philosophy,#android) :is(h1,h2.nf-heading,h2:not(.words h2)) em{font:italic 520 1.07em/.96 DistItalic,Georgia,serif;letter-spacing:-.063em;color:#ffbc66}
+body[data-dist] :is(#signal,.nf-banner,.nf-philosophy,#android) :is(h2.nf-heading,h2):not(.words h2){font-size:clamp(50px,5.6vw,103px)}
+body[data-dist] .nf-hero p,body[data-dist] .nf-banner p,.nf-intro,.nf-philosophy p{font:500 clamp(18px,1.55vw,27px)/1.45 DCBody,sans-serif;letter-spacing:-.026em;color:#fff5eb;max-width:34ch;text-wrap:pretty}
+body[data-dist] .nf-hero p{max-width:min(36vw,33ch)}
+.nf-links,.nf-local,.nf-save>div+div{display:flex;gap:12px 24px;align-items:center;flex-wrap:wrap;margin-top:30px}
+.nf-links a,.nf-local a,.nf-local button,#nf-measure,.nf-save button{display:inline-flex;align-items:center;gap:.9em;font:650 clamp(15px,1.05vw,19px)/1.26 DCBody,sans-serif;letter-spacing:-.025em;padding:12px 0;color:inherit;border-bottom:1px solid currentColor;min-height:44px}
+.nf-links a.nf-primary,.nf-save #nf-export{border:0;background:#ffbd57;border-radius:48px;color:#281111;padding:17px 25px}
+.nf-links a:hover,.nf-local button:hover,#nf-measure:hover{color:#ffcc80}
+.nf-links .nf-primary:hover,.nf-save #nf-export:hover{background:#ffdc96;color:#32110c}
+.nf-ribbon{background:#d73c1a;color:#fff7ed}
+.nf-ribbon>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:clamp(18px,2vw,38px) 0}
+.nf-ribbon a{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:1px 2vw;font-size:clamp(19px,2.15vw,40px);font-weight:670;letter-spacing:-.055em;line-height:1.25;border-left:1px solid #fff5}
+.nf-ribbon a:first-child{padding-left:0;border-left:0}
+.nf-ribbon a span{font-size:.8em;transition:translate .2s}
+.nf-ribbon a:hover span{translate:3px 3px}
+#signal,.nf-philosophy,#android{padding-block:clamp(68px,7vw,146px);position:relative}
+#signal{background:#fff4e4;color:#271422;--accent:#a7331a;border:0}
+.nf-origin{position:absolute;inset:0 auto auto 0}
+#signal .nf-cue,body[data-dist] #signal h2 em{color:#b4321d!important}
+#signal .nf-intro{color:#4e3640;max-width:61ch}
+#signal :focus-visible,.nf-links :focus-visible{outline:3px solid #ff8342;outline-offset:4px}
+.nf-board{display:grid;grid-template-columns:1.2fr 1fr;gap:4.2vw;align-items:start;margin-top:clamp(32px,4vw,68px)}
+.nf-board>div,.nf-philosophy .dc-wrap>div{min-width:0}
+.nf-scope,.nf-controls{padding:clamp(21px,2.45vw,46px);border-radius:15px;color:#fff7e7}
+.nf-scope{background:radial-gradient(ellipse at top right,#492342,transparent 69%),#180d21}
+.nf-monitor,.nf-axis,.nf-controls label{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nf-monitor output{font:italic 520 clamp(32px,4.1vw,80px)/1 DistItalic,Georgia,serif;color:#ffbf70;letter-spacing:-.055em}
+.nf-plot{display:block;width:100%;margin:30px 0 9px;overflow:visible}
+.nf-axis{font-size:11px;color:#ddd0e4}
+#nf-path{padding-top:26px;margin-top:26px;border-top:1px solid #fff3;color:#ffd493}
+#nf-equation{margin-top:10px;font:500 15px/1.55 DCBody,sans-serif;font-variant-numeric:tabular-nums}
+.nf-controls{background:#29152d;display:grid;gap:23px}
+.nf-controls label{font:600 clamp(16px,1.25vw,22px)/1.2 DCBody,sans-serif;flex-wrap:wrap;gap:8px}
+.nf-controls label+label{margin-top:12px}
+.nf-controls input{width:100%;height:28px;margin:0;accent-color:#ffbe62;cursor:pointer}
+.nf-controls output{font-variant-numeric:tabular-nums;color:#ffc579}
+.nf-controls p,.nf-controls [role=status]{line-height:1.45;font-size:16px;margin:10px 0 0;color:#eddff1}
+.nf-options,.nf-save{display:flex;flex-wrap:wrap;gap:8px}
+.nf-options button{display:flex;align-items:center;min-height:44px;border:1px solid #fff5;border-radius:44px;padding:9px 15px;gap:6px;font-size:15px;font-weight:600}
+.nf-options button:before{content:"+";font-weight:500}
+.nf-options [aria-pressed=true]{background:#ffbf75;border-color:transparent;color:#210d1b}
+.nf-options [aria-pressed=true]:before{content:"✓"}
+.nf-options button:hover{border-color:#ffc97e}
+.nf-controls>div:not(.nf-options){border-top:1px solid #fff3;padding-top:17px}
+.nf-controls>div p:first-child{margin:0}
+.nf-controls [role=status]:not(:empty){display:block;color:#f7cf93}
+.nf-local{margin-top:6px}
+.nf-save{margin-top:38px;border-top:1px solid #2c142643;padding-top:30px;align-items:center;justify-content:space-between;gap:20px}
+.nf-save h3{margin-bottom:7px}
+.nf-save p{max-width:52ch}
+.nf-save>div+div{margin:0}
+#nf-message:not(:empty){flex-basis:100%;font-weight:550}
+.nf-philosophy{background:#142d2c;color:#fff8eb}
+.nf-philosophy .dc-wrap{display:grid;grid-template-columns:1fr 1.13fr;gap:5vw;align-items:start}
+.nf-philosophy p{max-width:49ch;font-size:clamp(17px,1.35vw,23px);margin-bottom:1em}
+body[data-dist] .nf-philosophy h2 em{color:#d1ff86!important}
+#android{--accent:#ffbb69;--purple:#ffbb69}
+#android .choice{margin-bottom:32px}
+#android .tag a{color:inherit}
+#android .product{scroll-margin-top:105px}
+#android .words h2{font-size:clamp(55px,6vw,116px)}
+body[data-dist] .nf-banner .dc-wrap{padding-block:clamp(78px,8.6vw,145px)}
+.nf-banner:before{background-position:65% 52%}
+body[data-dist] .nf-banner p{max-width:min(38vw,38ch)}
+body.lab-body[data-dist=library],body.lab-body[data-dist=freight]{background:#160e1d;--purple:#ffbc68}
+body.lab-body:is([data-dist=library],[data-dist=freight]) main{padding-top:0}
+body.lab-body:is([data-dist=library],[data-dist=freight]) main>.product{overflow:hidden;border:none;border-radius:0;width:100vw;margin-inline:calc((100% - 100vw)/2);display:block}
+body.lab-body:is([data-dist=library],[data-dist=freight]){overflow-x:clip}
+body.lab-body:is([data-dist=library],[data-dist=freight]) main>.product .words{width:var(--dc-width);margin-inline:auto;padding:clamp(120px,11vw,188px) 0 clamp(75px,7vw,122px)}
+.lab-body:is([data-dist=library],[data-dist=freight]) main>.product .words p{max-width:min(38vw,34ch);font-weight:500}
+body.lab-body:is([data-dist=library],[data-dist=freight]) main>.product .screen{position:absolute;inset:0;z-index:-1;min-height:0}
+body.lab-body:is([data-dist=library],[data-dist=freight]) main>.product .screen:before{background:linear-gradient(90deg,#180a1e 3%,#240e20df 29%,#210b1930 66%,transparent),linear-gradient(#12051570,transparent 33%)}
+body.lab-body:is([data-dist=library],[data-dist=freight]) main>.product .device{left:73%;top:18%;width:clamp(260px,24vw,420px)}
+.lab-body[data-dist=freight] .screen.freight img.backdrop{object-position:70% 48%}
+.lab-body .directory h2 em,.lab-body .support h2 em{color:#ffc281}
+.lab-body .filters button:hover{border-color:#ffc281}
+.lab-body input[type=search]{color:white}
+.lab-body .directory .project{display:block;color:#fff6eb}
+.lab-body .directory .project p{color:#e2d5e7}
+.lab-body .directory .project.study{background:#261927}
+.lab-body .directory a.project:hover h3{color:var(--accent)}
+body[data-dist=blueprint] .subhead,body[data-dist=template] .subhead{background:#170819}
+body:is([data-dist=blueprint],[data-dist=template]) .subhead:before{background:linear-gradient(90deg,#130617f7,#180b21ae 43%,transparent 80%),url(cell.webp) 67% 48%/cover}
+body:is([data-dist=blueprint],[data-dist=template]) .subhead h1{font:700 clamp(54px,7.2vw,151px)/1 DCBody,Arial,sans-serif;text-transform:none;letter-spacing:-.078em}
+body:is([data-dist=blueprint],[data-dist=template]) .subhead h1 em,body:is([data-dist=blueprint],[data-dist=template]) .subhead .kicker{color:#ffc570}
+body:is([data-dist=blueprint],[data-dist=template]) .subhead .more{color:#ffddb1}
+body:is([data-dist=blueprint],[data-dist=template]) .section{background:#1a1021}
+body:is([data-dist=blueprint],[data-dist=template]) .section .kicker{color:#ffbc67}
+body:is([data-dist=memory],[data-dist=edits]) .hero{position:relative;isolation:isolate}
+body:is([data-dist=memory],[data-dist=edits]) .hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#120819f5 0%,#271222cf 43%,#12081959),url(/the/reversible/last-light.jpg) center/cover}
+body[data-dist=memory] .hero:before{background:linear-gradient(90deg,#130f21 0%,#130f21c2 43%,#1208197d),url(cell.webp) center/cover}
+body[data-dist=memory] .hero,body[data-dist=edits] .hero{border-bottom:1px solid #ffffff2a}
+body[data-dist=dogs] .intro figure img{border-radius:48% 48% 10px 10px}
+body[data-dist=dogs] .intro:before{background:radial-gradient(ellipse at right,#762b35,#2e0c1b 80%);box-shadow:0 0 0 100vw #2e0c1b}
+body[data-dist=films] .hero .button.primary{background:#ffbf70;color:#240e24;border-radius:50px}
+body[data-dist=films] .hero .headline h1 span{color:#ffce86}
+@media(max-width:1080px){
+ .nf-board{gap:20px;grid-template-columns:1fr 1fr}
+ .nf-ribbon a{font-size:clamp(18px,2.45vw,28px)}
+ .nf-controls,.nf-scope{padding:22px}
+ .nf-options button{font-size:14px;padding:8px 12px}
+}
+@media(max-width:850px){
+ #android .choice{width:100%}
+ body:is([data-dist=blueprint],[data-dist=template]) .subhead:before{background:linear-gradient(90deg,#170619dd,#1e061c61),url(cell.webp) 70% center/cover}
+ .nf-board,.nf-philosophy .dc-wrap{grid-template-columns:1fr}
+ .nf-ribbon>div{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}
+ .nf-ribbon a:nth-child(odd){padding-left:0;border-left:0}
+ .nf-ribbon a{padding-right:4vw;min-height:36px;font-size:clamp(20px,4.4vw,25px)}
+ body[data-dist] .nf-hero h1{font-size:clamp(62px,15vw,100px)}
+ body[data-dist] :is(.nf-hero,.nf-banner) p{max-width:34ch}
+ body[data-dist] .nf-hero>.dc-wrap,body[data-dist] .nf-banner .dc-wrap{padding-block:clamp(275px,75vw,455px) 44px}
+ body[data-dist] .nf-hero>.dc-wrap{padding-top:clamp(328px,86vw,505px)}
+ .nf-banner:before,.nf-hero:before{background:linear-gradient(0deg,#140414 2%,transparent 44%),url(cell.webp) 77% center/cover no-repeat;bottom:auto;height:clamp(319px,90vw,523px)}
+ .nf-hero:before{top:65px}
+ body[data-dist] .nf-links{gap:12px 20px}
+ body[data-dist] .nf-links a{font-size:14px}
+ body[data-dist] .nf-links .nf-primary{padding:15px 19px}
+ .nf-save>div+div{gap:10px 20px}
+ body[data-dist] :is(#signal,.nf-banner,.nf-philosophy,#android) :is(h2.nf-heading,h2):not(.words h2){font-size:clamp(42px,10.9vw,74px)}
+ .nf-axis{font-size:10px}
+ .nf-plot{margin-top:18px}
+ .nf-cue{font-size:10px}
+ .nf-tools{gap:10px}
+ .nf-choices{gap:12px}
+ .nf-scope,.nf-controls{padding:19px}
+ body.lab-body:is([data-dist=library],[data-dist=freight]) main>.product .screen{bottom:auto;height:clamp(340px,78vw,490px);top:66px}
+ body.lab-body:is([data-dist=library],[data-dist=freight]) main>.product .screen:before{z-index:1;background:linear-gradient(0deg,#160e1d 1%,transparent 41%)}
+ body.lab-body:is([data-dist=library],[data-dist=freight]) main>.product .device{left:52%;top:11%;width:clamp(205px,43vw,315px)}
+ body.lab-body:is([data-dist=library],[data-dist=freight]) main>.product .words{padding:clamp(370px,85vw,516px) 0 32px}
+ body.lab-body:is([data-dist=library],[data-dist=freight]) main>.product{background:#160e1d}
+ .lab-body:is([data-dist=library],[data-dist=freight]) main>.product .words p{max-width:100%}
+ body:is([data-dist=blueprint],[data-dist=template]) .subhead h1{font-size:clamp(45px,10.5vw,70px)}
+}
+@media(max-width:390px){
+ .nf-options{gap:6px}
+ .nf-options button{font-size:13px;padding:8px}
+ .nf-controls,.nf-scope{padding:16px}
+ .nf-links a,.nf-save button{font-size:14px}
+ body[data-dist] .nf-links{gap:12px 14px}
+}
+@media(prefers-reduced-motion:reduce){.nf-ribbon a span{transition:none}}

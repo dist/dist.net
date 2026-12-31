@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="288" viewBox="0 0 480 288" fill="none">
+ <defs>
+  <radialGradient id="h"><stop stop-color="#7b386b"/><stop offset="1" stop-color="#140d2b"/></radialGradient>
+  <radialGradient id="q" cx=".29" cy=".13" r=".94"><stop stop-color="#ffb57b"/><stop offset=".24" stop-color="#b24468"/><stop offset=".74" stop-color="#3a0b54"/><stop offset=".95" stop-color="#5d1e85"/><stop offset="1" stop-color="#f897c5"/></radialGradient>
+  <filter id="gl"><feGaussianBlur stdDeviation="5"/></filter>
+ </defs>
+ <rect width="480" height="288" fill="url(#h)"/>
+ <g transform="translate(240 144) rotate(-24)">
+  <circle r="111" fill="url(#q)"/>
+  <g stroke="#ffe3c9"><circle r="111"/><ellipse rx="54" ry="111" opacity=".6"/><ellipse rx="111" ry="40" stroke-dasharray="3 4"/>
+  <ellipse rx="191" ry="44" opacity=".55"/><ellipse rx="174" ry="51" transform="rotate(55)" opacity=".45"/><path d="M0 135V-135M-237 0H240" opacity=".5"/></g>
+  <g stroke="#ffcc73" stroke-linecap="round" stroke-width="3"><path d="M0 0L75 -81L58 -78M75 -81L74 -64"/></g>
+  <g fill="#fffad1"><circle r="5"/><circle cx="75" cy="-81" r="14" filter="url(#gl)"/><circle cx="75" cy="-81" r="6"/><circle cx="-185" cy="11" r="3"/><circle cy="111" r="4"/><circle cy="-111" r="4"/></g>
+ </g>
+</svg>

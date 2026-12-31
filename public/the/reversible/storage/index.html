@@ -1,0 +1,153 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which database should remember THE? · THE · DIST</title><meta name="description" content="How SQLite, Datomic, Berkeley DB and DuckDB could help THE keep a history of creative decisions.">
+<meta name="theme-color" content="#080c18"><link rel="canonical" href="https://dist.net/the/reversible/storage/">
+<meta property="og:type" content="article"><meta property="og:title" content="Which database should remember THE? · THE"><meta property="og:description" content="How SQLite, Datomic, Berkeley DB and DuckDB could help THE keep a history of creative decisions.">
+<meta property="og:url" content="https://dist.net/the/reversible/storage/"><meta property="og:image" content="https://dist.net/the/reversible/last-light.jpg">
+<link rel="icon" href="/assets/the-15/dist.svg"><link rel="preload" href="/assets/space.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="/the/reversible/style.css">
+<link rel="stylesheet" href="/assets/dist-family/family.css"><script defer="" src="/assets/dist-family/family.js"></script><link rel="stylesheet" href="/assets/dist-show/family.css"><link rel="stylesheet" href="/assets/cells/cells.css"></head><body id="top" data-dist="memory"><a class="skip" href="#article">Skip to article</a>
+<div role="banner" class="dc-head dc-net dc-flow"><div class="dc-line dc-wrap"><a class="dc-brand" aria-label="dist.net home" href="/"><svg aria-hidden="true" class="dc-logo" viewBox="0 0 506 118"><g transform="scale(.28)"><path d="M52 65C94 39 163 35 216 54C280 77 319 134 319 205C319 282 274 338 211 357C153 375 90 369 49 341M672 65C632 39 563 35 510 54C443 77 401 133 401 205C401 281 448 337 511 357C566 375 626 369 664 341" fill="none" stroke="#fff9ef" stroke-width="74" stroke-linecap="round"></path><circle cx="766" cy="356" r="40" fill="#ff334f"></circle></g><g stroke="#fff9ef" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"><path transform="translate(236 6)" d="M7.5 96.5V7.5L75.5 96.5V7.5"></path><path transform="translate(338 6)" d="M60.5 7.5H7.5V96.5H60.5M8 52H54.5"></path><path transform="translate(425 6)" d="M7.5 7.5H70.5M39 7.5V96.5"></path></g></svg></a>
+ <button id="dc-toggle" aria-label="Open menu" aria-controls="dc-nav" aria-expanded="false"><svg class="dc-icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h20M2 16h20"></path></svg></button>
+ <nav id="dc-nav" aria-label="Main"><a href="/cells/">Cells</a><a href="/labs/the/">THE</a><a href="/cells/#android">Android</a><a href="/the/#films">Films</a><a href="/blueprints/">Blueprints</a><details id="dc-sites"><summary><svg class="dc-icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20"></path></svg> Sites <svg class="dc-icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></summary><div><a href="https://dist.us/"><b>dist.us</b><span>DIST USA</span><svg class="dc-icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"></path></svg></a><a href="/" aria-current="true"><b>dist.net</b><span>Global network</span><i aria-label="Current site"></i></a><a href="https://dist.org/"><b>dist.org</b><span>Education &amp; community</span><svg class="dc-icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"></path></svg></a></div></details></nav></div>
+ <nav class="dc-secondary dc-wrap" aria-label="Section navigation"><a href="/labs/the/#library">THE cells</a><a href="/the/reversible/">Concept</a><a href="/the/reversible/storage/">Architecture</a></nav></div>
+<main><div class="hero"><div class="wrap hero-grid">
+<div class="intro"><div class="eyebrow">THE &nbsp; / &nbsp; Reversible interfaces</div>
+<h1>How should THE <em>remember edits?</em></h1>
+<p>An editor needs the last five changes to a title. A studio wants to know which ideas made the final cut. Can the same database answer both questions well?</p>
+<a class="jump" href="#article">Read the review &nbsp; ↓</a><span class="minutes">9 min read</span></div>
+<figure class="record" aria-label="An example of an append-only history">
+ <figcaption>Last Light <span>Decision history</span></figcaption>
+ <div><b>01</b>Mark the boat<strong>8.000 s</strong></div><div><b>02</b>Flip the picture<strong>Inverted</strong></div><div><b>03</b>Set the title<strong>Last Light</strong></div><div><b>04</b>Move the mark<strong>7.500 s</strong></div><div><b>05</b>Reverse 02<strong>Upright</strong></div>
+ <p>The fifth entry changes the picture. The second entry stays in the record.</p>
+ </figure>
+</div></div>
+<div id="article" class="wrap reading"><aside><nav aria-label="Contents"><div class="eyebrow">In this review</div><a href="#experiment"><small>01</small>The experiment</a><a href="#bdb-duckdb"><small>02</small>Berkeley DB and DuckDB</a><a href="#datomic"><small>03</small>Datomic</a><a href="#record"><small>04</small>Designing the record</a><a href="#evidence"><small>05</small>Evidence and next steps</a><a href="/the/reversible/" class="sibling">Try the edit &nbsp; →</a></nav></aside>
+<article><h2 id="experiment">The first experiment</h2>
+<p><strong>Use Datomic’s way of thinking for the interface. Prove the first version on SQLite. Give Datomic Local a serious head-to-head trial. Add DuckDB when there is an analytical question worth answering.</strong></p>
+<p>Assume one person, one local machine, one process coordinating writes and a project whose media may be much larger than its edit history. “BDB” here means Oracle Berkeley DB’s native C key/value library. Java Edition is a separate implementation. This is a workload and design review. Only the SQLite behavior example has been run. There are no comparative speed results.</p>
+<h2 id="bdb-duckdb">Berkeley DB and DuckDB</h2>
+<p>Imagine a million retained decisions across a studio’s projects. An editor taps a title to see <strong>the last five decisions about those words</strong>. Later, the editor wonders <strong>which kinds of AI suggestions survived to the final version across all those projects</strong>.</p>
+<p>The first problem rewards a good key and a short ordered read. The second rewards scanning a few columns, joining and grouping a lot of records. Both deserve a local answer. They need different access patterns.</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Question</th>
+<th scope="col">Berkeley DB</th>
+<th scope="col">DuckDB</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-h="Question">What runs in the app?</td>
+<td data-h="Berkeley DB">An embedded library with a key/value interface. An ordered Btree is a natural choice for a history index.</td>
+<td data-h="DuckDB">An embedded analytical SQL engine with columnar execution, transactions and snapshot isolation.</td>
+</tr>
+<tr>
+<td data-h="Question">How would THE write an edit?</td>
+<td data-h="Berkeley DB">Put the immutable change and update its lookup keys in one transaction. THE designs the key encoding, indexes and serialization.</td>
+<td data-h="DuckDB">Insert a row into a change table. Batch large imports and exports. Measure the cost of frequent individual commits under interactive load.</td>
+</tr>
+<tr>
+<td data-h="Question">How would I find a title’s edits?</td>
+<td data-h="Berkeley DB">Seek into a key ordered by workspace, object, property and revision. Follow the relevant parent chain across cuts.</td>
+<td data-h="DuckDB">Filter and order an events table in SQL. A history query still needs branch membership and an explicit edit model.</td>
+</tr>
+<tr>
+<td data-h="Question">What answers a question nobody predicted?</td>
+<td data-h="Berkeley DB">Add an index, traverse records in application code or export them.</td>
+<td data-h="DuckDB">Express it in SQL over local tables or selected Parquet files.</td>
+</tr>
+<tr>
+<td data-h="Question">Does it provide user undo?</td>
+<td data-h="Berkeley DB">Recovery logging protects database operations. THE supplies a durable domain history.</td>
+<td data-h="DuckDB">Transaction rollback can cancel pending work. THE must retain committed choices to reverse one tomorrow.</td>
+</tr>
+<tr>
+<td data-h="Question">What would justify adopting it?</td>
+<td data-h="Berkeley DB">Measured trouble with indexed reads or storage control that outweighs maintaining a custom record format.</td>
+<td data-h="DuckDB">Complex work across releases, revisions or long time periods that would slow the live canvas.</td>
+</tr>
+</tbody></table>
+<p>Oracle describes the <a href="https://www.oracle.com/database/technologies/related/berkeleydb.html">embedded family</a>, <a href="https://docs.oracle.com/database/bdb181/html/programmer_reference/am_conf_select.html">access methods</a> and <a href="https://docs.oracle.com/database/bdb181/html/programmer_reference/intro_what.html">recovery system</a>. Check the exact BDB package before distributing it. Oracle lists AGPLv3 for 18.1 OTN downloads and separate terms for its Software Data Cloud packages. <a href="https://docs.oracle.com/database/bdb181/html/installation/license_change.html">Oracle licensing note</a></p>
+<p>DuckDB supports concurrent writers within one process in embedded read/write mode. Keep the first experiment simple with a read-only export at a named revision. DuckLake separately supports retained snapshots and expiry. A snapshot of a whole table still cannot decide what to do with a label attached to a moving boat. <a href="https://duckdb.org/why_duckdb">DuckDB design</a> · <a href="https://duckdb.org/docs/2.0/connect/concurrency">Concurrency</a> · <a href="https://duckdb.org/docs/2.0/sql/statements/transactions">Transactions</a> · <a href="https://duckdb.org/docs/2.0/data/parquet/overview">Parquet</a> · <a href="https://ducklake.select/docs/stable/duckdb/usage/time_travel">DuckLake time travel</a></p>
+<h2 id="datomic">What Datomic gives the interface</h2>
+<p>A fact in Datomic carries an entity, an attribute, a value, the transaction that recorded it and whether it was asserted or retracted. The application can attach authorship and provenance to the transaction. A database value provides a consistent basis for a question. Subsequent work can proceed without moving that basis underneath the reader. <a href="https://docs.datomic.com/transactions/transaction-data-reference.html">Transaction data</a> · <a href="https://docs.datomic.com/reference/filters.html">Database filters</a></p>
+<table>
+<thead>
+<tr>
+<th scope="col">Human request</th>
+<th scope="col">Datomic starting point</th>
+<th scope="col">What THE supplies</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-h="Human request">“Show me Tuesday’s opening.”</td>
+<td data-h="Datomic starting point"><code>as-of</code> at the recorded transaction basis</td>
+<td data-h="What THE supplies">Identify the cut, exact source versions and matching renderer.</td>
+</tr>
+<tr>
+<td data-h="Human request">“Who moved this mark?”</td>
+<td data-h="Datomic starting point"><code>history</code> plus transaction metadata</td>
+<td data-h="What THE supplies">Distinguish the proposer, approver and device that recorded it.</td>
+</tr>
+<tr>
+<td data-h="Human request">“What if we put the water back?”</td>
+<td data-h="Datomic starting point"><code>with-db</code> and <code>with</code> evaluate a candidate transaction without changing the durable database.</td>
+<td data-h="What THE supplies">Apply the proposed inverse to the current cut and render the difference.</td>
+</tr>
+<tr>
+<td data-h="Human request">“Keep both.”</td>
+<td data-h="Datomic starting point">Store more facts in an ordinary transaction.</td>
+<td data-h="What THE supplies">Give cuts stable identities and a shared ancestor. Preserve each cut’s version of the object independently.</td>
+</tr>
+<tr>
+<td data-h="Human request">“Actually, Thursday’s correction was wrong.”</td>
+<td data-h="Datomic starting point">Retract the disputed assertion and record the replacement.</td>
+<td data-h="What THE supplies">Link the correction to its evidence and the interval it describes.</td>
+</tr>
+</tbody></table>
+<p>The following Clojure sketch assumes the schema, cut-specific image entity and connection exist. <code>:image/flipped?</code> is a single-valued boolean. The title is a separate entity. The sketch only previews a change.</p>
+<pre><code class="language-clojure">(require '[datomic.client.api :as d])
+
+(defn preview-upright [conn image-id]
+  (let [basis (d/with-db conn)
+        tx    [[:db/add image-id :image/flipped? false]]
+        trial (d/with basis {:tx-data tx})]
+    (select-keys trial [:db-before :db-after :tx-data])))
+</code></pre>
+<p>On acceptance, check the expected cut revision inside the write transaction. If anything relevant changed, recompute the proposal or show the conflict. Never turn an earlier preview into an unconditional write. A speculative database value is temporary. Persisting an alternative requires an explicit cut or revision model. <a href="https://docs.datomic.com/client-api/datomic.client.api.html">Datomic Client API</a></p>
+<p><strong>Datomic Local belongs on the shortlist.</strong> It is an in-process, Apache-licensed JVM library for small single-process applications with filesystem storage. The documented planning figure is 32 bytes of JVM heap per datom, plus application memory and operating-system cache. Ten million datoms imply about 305 MiB of heap for that component alone. One user action can create many datoms. It also limits strings to 4,096 characters. Keep large documents, transcripts and media in versioned objects. For a Python host, test a small Clojure process that owns the database. Include its startup time, packaging and memory use in the comparison. <a href="https://docs.datomic.com/operation/datomic-local.html">Datomic Local limits</a></p>
+<p><strong>One additional candidate</strong> is <a href="https://github.com/replikativ/datahike">Datahike</a>. Its immutable Datalog snapshots and file storage merit a trial if a Clojure implementation wins. Validate retention, recovery and query compatibility on the same project before treating it as interchangeable with Datomic.</p>
+<h2 id="record">From today’s save button to a durable record</h2>
+<p>A version number can warn us when two edits collide. To recover the previous content we also have to keep it. Replacing a saved canvas with a new one leaves no way to reconstruct the older view. <a href="https://www.sqlite.org/lang_conflict.html">SQLite conflict handling</a></p>
+<ol>
+<li><strong>Separate temporary sessions from saved projects.</strong> Offer “Keep this project” with a destination, retention choice and a list of referenced media. Issue a durable project identity independent of a browser cookie. Import the available canvas as revision one. Earlier overwritten versions cannot be reconstructed. Preserve the current temporary behavior for people who opt out.</li>
+<li><strong>Capture intent at the control.</strong> On release, send a named operation, stable object ID, expected revision, affected properties and a unique request ID. Record the initiating person, proposing agent, approval, input versions, dependencies and operation schema version. Keep speaker changes, pointer samples and playhead ticks transient unless explicitly saved. One accepted batch gets one group ID.</li>
+<li><strong>Commit through one local writer.</strong> Check current authorization and expected revision. Commit the new change, its fact edits, the updated current view and any pending external instruction atomically. Look up retries before checking stale revisions. An agent receives a proposal capability by default. THE owns the commit. SQLite serializes writers, which suits this first design. <a href="https://sqlite.org/lang_transaction.html">SQLite transactions</a></li>
+<li><strong>Reconstruct a cut by ancestry.</strong> A new cut points to a retained parent. Follow the parent links to a checkpoint and replay only the intervening facts in order. A global sequence cutoff alone mixes sibling cuts. Version the replay code and verify that rebuilding from facts equals the fast current view. Snapshot only to accelerate recovery.</li>
+<li><strong>Reverse selectively.</strong> Find the targeted decision and its old values. Check later writes and dependencies, including coordinate spaces, linked passages and grouped edits. Apply the inverse to today’s view where independent. Show a conflict or fork where dependent. Record the reversal as a new decision pointing back to the original. Redo reverses that decision.</li>
+<li><strong>Keep outside effects separate.</strong> A worker delivers an approved instruction once where the provider supports idempotency. Record its receipt. If a timeout leaves the outcome unknown, check the provider before retrying. Rebuilding history can read receipts and must never dispatch instructions. Keep the current live status visible over old views.</li>
+</ol>
+<h3>Three different clocks</h3>
+<p>The authoritative commit sequence answers <em>when THE learned something</em>. A validity interval answers <em>which period the fact describes</em>. The source asset and frame or sample position answer <em>where in the media</em>. A correction made Thursday to a credit effective Monday can coexist with an eight-second mark in a film. Store those coordinates separately. A device’s wall clock alone cannot order concurrent work.</p>
+<h3>Where agents and analytics fit</h3>
+<p>An agent can submit an attributed proposal. Keep the exact accepted output, its source references and its basis revision so playback never depends on regenerating an answer. A discussion board can exchange references between jobs. Neither the transcript nor a browser session should own the canvas. Capture a permitted passage with its source and retrieval date when fidelity matters. A live URL may drift.</p>
+<p>Give DuckDB a scoped export with the cut, revision, action type, proposer, decision and release linkage. Count <strong>accepted proposals still present in a published cut</strong> by traversing its ancestry and effective facts at export time. Counting all approvals would include ideas that were subsequently undone. Exclude private content and expire derived exports when their source is erased.</p>
+<h3>Immutability and loss</h3>
+<ul>
+<li>Retain original bytes by consent, with a stable asset ID, verified digest, format and version. Pin every asset referenced by any retained cut. Preserve exact rendered releases separately. Fonts, effects, websites and generators can change.</li>
+<li>Keep a consistent database backup and matching asset manifest on independent storage. Verify the assets and rehearse a restore on another machine. SQLite's <a href="https://sqlite.org/backup.html">online backup API</a> can copy a running database. Keep the live database off cloud-synced folders. Sync completed backups. A <a href="https://sqlite.org/wal.html">write-ahead log</a> can be recycled.</li>
+<li>Acknowledge what has reached local storage and what has reached a second copy. If the requirement is survival of a lost device immediately after acknowledgement, wait for an independent durable copy before claiming that protection. Offline work has an exposure window.</li>
+<li>Keep sensitive payloads separable. A normal retraction preserves history. An explicit purge must address originals, thumbnails, search indexes, embeddings, exports, agent copies and backup retention. Apply the current deletion policy before exposing a restored backup. Historical access always uses today’s permissions. <a href="https://docs.datomic.com/operation/excision.html">Datomic’s distinction between correction and excision</a></li>
+</ul>
+<h2 id="evidence">Evidence and next decision</h2>
+<p>Our prototype uses SQLite in memory. Nine tests cover preview, selective undo and redo, independent cuts, retries, stale answers, two kinds of dependency, direct mutation guards and reconstruction from a serialized database image. It models one workspace and a few known operations. Its triggers guard against mistakes. An administrator can change them. The image round trip does not test disk failure, media restoration, network delivery, real agents or the Clojure sketch.</p>
+<p>For the next trial, use identical synthetic projects at 10,000 and 1,000,000 decisions, plus one consented real project. Compare SQLite and Datomic Local on the same machine. Replay the same edits and first require identical visible results, zero cross-cut leakage and zero repeated external actions. Then measure cold open, memory, bytes per retained decision, 95th-percentile preview and durable save times, and full restore time. Kill the writer between steps, lose a source, duplicate a request and restore an older backup after a purge. Test DuckDB separately on a frozen export. Bring in Berkeley DB if indexed object reads are the measured constraint.</p>
+<p><strong>Choose the smallest system that preserves the person’s options.</strong> Move to Datomic Local if historical relationships and speculative edits become materially simpler while meeting the same device and recovery requirements. Keep a single authoritative writer either way.</p>
+<a class="next" href="/the/reversible/"><span class="eyebrow">The concept</span><strong>Try the opening of Last Light &nbsp; →</strong></a></article></div>
+</main><aside class="dc-encore" aria-label="Keep exploring"><div class="dc-wrap"><a href="/cells/#quantum"><img width="112" height="88" loading="lazy" src="/assets/cells/cell.webp" alt=""><span><small>Quantum</small>Measure a <em>qubit</em></span><i aria-hidden="true">↗</i></a><a href="/blueprints/template/"><img width="112" height="88" loading="lazy" src="/assets/network.webp" alt=""><span><small>Blueprints</small>Start a <em>draft</em></span><i aria-hidden="true">↗</i></a></div></aside><div class="dc-foot dc-net" role="contentinfo"><div class="dc-wrap"><div class="dc-id"><a class="dc-brand" aria-label="dist.net home" href="/"><svg aria-hidden="true" class="dc-logo" viewBox="0 0 506 118"><g transform="scale(.28)"><path d="M52 65C94 39 163 35 216 54C280 77 319 134 319 205C319 282 274 338 211 357C153 375 90 369 49 341M672 65C632 39 563 35 510 54C443 77 401 133 401 205C401 281 448 337 511 357C566 375 626 369 664 341" fill="none" stroke="#fff9ef" stroke-width="74" stroke-linecap="round"></path><circle cx="766" cy="356" r="40" fill="#ff334f"></circle></g><g stroke="#fff9ef" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"><path transform="translate(236 6)" d="M7.5 96.5V7.5L75.5 96.5V7.5"></path><path transform="translate(338 6)" d="M60.5 7.5H7.5V96.5H60.5M8 52H54.5"></path><path transform="translate(425 6)" d="M7.5 7.5H70.5M39 7.5V96.5"></path></g></svg></a><span>Distribution. Intelligence. Science. Technology.</span></div>
+ <nav aria-label="Explore dist.net" class="dc-map"><a href="/cells/">Cells</a><a href="/cells/#android">Android</a><a href="/labs/the/endlist/">Endlist</a><a href="/labs/the/">THE</a><a href="/labs/freight-desk/">Freight Desk</a><a href="/the/canvas/">Canvas</a><a href="/the/canvas/#touch">Touch</a><a href="/the/reversible/">Reversible interfaces</a><a href="/the/peppering/">Peppering</a><a href="/the/#films">Films</a><a href="/blueprints/">Blueprints</a><a href="/#focus">About</a></nav>
+ <nav class="dc-domains" aria-label="DIST CORP websites"><a href="https://dist.us/">dist.us<small>DIST USA</small><svg class="dc-icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"></path></svg></a><a href="/">dist.net<small>Global network</small><svg class="dc-icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></a><a href="https://dist.org/">dist.org<small>Education &amp; community</small><svg class="dc-icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"></path></svg></a></nav>
+ <div class="dc-base"><span>DIST Network · Global network of DIST CORP. THE is a prototype in development.</span>
+ <a href="https://github.com/dist/development">Development on GitHub <svg class="dc-icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"></path></svg></a><a href="#top">Back to top ↑</a></div></div></div>
+</body></html>

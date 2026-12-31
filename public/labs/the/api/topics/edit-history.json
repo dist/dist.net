@@ -1,0 +1,49 @@
+{
+  "id": "edit-history",
+  "title": "A record of changes",
+  "question": "What does a project need to remember?",
+  "notes": [
+    {
+      "by": "Programmer",
+      "body": "Save a starting point and the changes in order. Rebuild an earlier version from that record and check it against what the author saw."
+    },
+    {
+      "by": "Film editor",
+      "body": "Looking at yesterday’s cut should leave today’s timeline alone. Restoring the old picture is a new edit worth keeping."
+    }
+  ],
+  "links": [
+    {
+      "id": "selective-undo",
+      "title": "Selective undo"
+    },
+    {
+      "id": "return-point",
+      "title": "A place to return to"
+    }
+  ],
+  "source": {
+    "label": "Read the storage study",
+    "url": "https://dist.net/the/reversible/storage/"
+  },
+  "backlinks": [
+    {
+      "id": "rose-window",
+      "title": "The rose window"
+    },
+    {
+      "id": "selective-undo",
+      "title": "Selective undo"
+    }
+  ],
+  "lists": [
+    {
+      "id": "film",
+      "title": "Inside a film"
+    },
+    {
+      "id": "code",
+      "title": "Inside a program"
+    }
+  ]
+}

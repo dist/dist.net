@@ -1,0 +1,217 @@
+{
+  "paths": [
+    {
+      "id": "field",
+      "title": "Field work",
+      "topics": [
+        {
+          "id": "mftd",
+          "title": "MFTD"
+        },
+        {
+          "id": "central-state",
+          "title": "Central State"
+        },
+        {
+          "id": "the",
+          "title": "THE"
+        }
+      ]
+    },
+    {
+      "id": "film",
+      "title": "Storytelling",
+      "topics": [
+        {
+          "id": "stutz",
+          "title": "The Stutz"
+        },
+        {
+          "id": "central-state",
+          "title": "Central State"
+        },
+        {
+          "id": "birdie",
+          "title": "Birdie"
+        }
+      ]
+    }
+  ],
+  "items": {
+    "mftd": {
+      "id": "mftd",
+      "title": "MFTD",
+      "question": "Getting a reading to the crew",
+      "notes": [
+        {
+          "by": "Bright House Networks",
+          "body": "In Indiana, I led broadband technicians and trained coworkers on field equipment. For our signal leakage program, we connected meters to tablets. I built MFTD, a Windows service that let the tablet relay readings to the crew in real time."
+        }
+      ],
+      "links": [
+        {
+          "id": "central-state",
+          "title": "Central State"
+        }
+      ],
+      "source": {
+        "label": "MFTD source code",
+        "url": "https://github.com/somejwm/mftd"
+      },
+      "backlinks": [],
+      "lists": [
+        {
+          "id": "field",
+          "title": "Field work"
+        }
+      ]
+    },
+    "central-state": {
+      "id": "central-state",
+      "title": "Central State",
+      "question": "Back at Central State",
+      "notes": [
+        {
+          "by": "Indianapolis",
+          "body": "I went ghost hunting with friends at the old Central State Hospital several times. Later, I came back for work. I did rewiring and helped rebuild the area’s network for municipal Wi-Fi."
+        },
+        {
+          "by": "On film",
+          "body": "Dan Hall filmed part of River Rats right there. It took me years to put the film, the ghost hunts and my telecom work together."
+        }
+      ],
+      "links": [
+        {
+          "id": "the",
+          "title": "THE"
+        },
+        {
+          "id": "birdie",
+          "title": "Birdie"
+        }
+      ],
+      "source": {
+        "label": "Dan on filming at Central State",
+        "url": "https://townepost.com/indiana/north-indy/dan-hall-movies/"
+      },
+      "backlinks": [
+        {
+          "id": "mftd",
+          "title": "MFTD"
+        },
+        {
+          "id": "the",
+          "title": "THE"
+        },
+        {
+          "id": "stutz",
+          "title": "The Stutz"
+        },
+        {
+          "id": "birdie",
+          "title": "Birdie"
+        }
+      ],
+      "lists": [
+        {
+          "id": "field",
+          "title": "Field work"
+        },
+        {
+          "id": "film",
+          "title": "Storytelling"
+        }
+      ]
+    },
+    "the": {
+      "id": "the",
+      "title": "THE",
+      "question": "Undo one decision",
+      "notes": [
+        {
+          "by": "DIST · THE",
+          "body": "Say you flip a shot of a lake upside down, then add a title. How do you fix the lake and keep the title? I’ve been exploring that question with an interactive editing demo."
+        }
+      ],
+      "links": [
+        {
+          "id": "central-state",
+          "title": "Central State"
+        }
+      ],
+      "source": {
+        "label": "Try the lake edit",
+        "url": "https://dist.net/the/reversible/"
+      },
+      "backlinks": [
+        {
+          "id": "central-state",
+          "title": "Central State"
+        }
+      ],
+      "lists": [
+        {
+          "id": "field",
+          "title": "Field work"
+        }
+      ]
+    },
+    "stutz": {
+      "id": "stutz",
+      "title": "The Stutz",
+      "question": "The filmmaker across the hall",
+      "notes": [
+        {
+          "by": "Around 2006–2008",
+          "body": "I had an office in the Stutz for WhisperCanyon, my bath and body business. Dan Hall was across the hall. I worked on a website for his kids’ movie River Rats."
+        }
+      ],
+      "links": [
+        {
+          "id": "central-state",
+          "title": "Central State"
+        }
+      ],
+      "backlinks": [],
+      "lists": [
+        {
+          "id": "film",
+          "title": "Storytelling"
+        }
+      ]
+    },
+    "birdie": {
+      "id": "birdie",
+      "title": "Birdie",
+      "question": "A seat for your younger self",
+      "notes": [
+        {
+          "by": "DIST · UGLY Media",
+          "body": "Years later, Terri had an idea. What if her character Birdie could sit down with her childhood and teenage selves? Working on that story for DIST brought me right back to Dan’s office. He’d been making movies with his kids and the people around him. It was staring me in the face the whole time."
+        }
+      ],
+      "links": [
+        {
+          "id": "central-state",
+          "title": "Central State"
+        }
+      ],
+      "source": {
+        "label": "Read Birdie Through the Years",
+        "url": "https://dist.org/birdie/"
+      },
+      "backlinks": [
+        {
+          "id": "central-state",
+          "title": "Central State"
+        }
+      ],
+      "lists": [
+        {
+          "id": "film",
+          "title": "Storytelling"
+        }
+      ]
+    }
+  }
+}

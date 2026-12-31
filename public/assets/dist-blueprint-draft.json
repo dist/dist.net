@@ -1,0 +1,26 @@
+{
+  "format": "dist-blueprint-draft",
+  "version": "0.1",
+  "status": "illustrative-template",
+  "title": "",
+  "problem": "",
+  "desired_outcome": "",
+  "requirements": {
+    "materials": [],
+    "equipment": [],
+    "energy": "",
+    "land": "",
+    "skills": []
+  },
+  "software_and_automation": [],
+  "methodology": [],
+  "measurements": {
+    "baseline": [],
+    "results": [],
+    "limitations": []
+  },
+  "replication_steps": [],
+  "contributors": [],
+  "references": [],
+  "license": "To be selected by the author"
+}

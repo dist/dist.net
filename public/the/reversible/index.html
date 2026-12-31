@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reversible interfaces · THE · DIST</title><meta name="description" content="Try reversing a single edit in Last Light. Explore how THE could let you change your mind and keep your work.">
+<meta name="theme-color" content="#080c18"><link rel="canonical" href="https://dist.net/the/reversible/">
+<meta property="og:type" content="article"><meta property="og:title" content="Reversible interfaces · THE"><meta property="og:description" content="Try reversing a single edit in Last Light. Explore how THE could let you change your mind and keep your work.">
+<meta property="og:url" content="https://dist.net/the/reversible/"><meta property="og:image" content="https://dist.net/assets/the-16/change-wide.jpg">
+<link rel="icon" href="/assets/the-15/dist.svg"><link rel="preload" href="/assets/space.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="/the/reversible/style.css"><script defer="" src="/the/reversible/demo.js"></script>
+<style>
+.shortfilm{margin:0 0 2.2em;scroll-margin-top:26px}
+.shortfilm h2{margin:.45em 0 .65em;font-size:clamp(29px,3vw,42px)}
+.shortfilm video{border:1px solid var(--line);border-radius:16px;display:block;background:#050917;aspect-ratio:16/9;width:100%}
+.watch{display:inline-block;margin:0 18px 0 0;color:var(--ice);font-weight:600}
+.watch:hover{text-decoration:underline}
+@media(orientation:portrait){.shortfilm video{aspect-ratio:9/16;width:min(100%,41svh);margin:auto}}
+@media(max-width:475px){.minutes{display:none}.watch{margin-right:14px}}
+@media print{.shortfilm,.watch{display:none}}
+</style>
+<script defer="" src="/assets/the-16/film.js"></script><link rel="stylesheet" href="/assets/dist-family/family.css"><script defer="" src="/assets/dist-family/family.js"></script><link rel="stylesheet" href="/assets/dist-show/family.css"><link rel="stylesheet" href="/assets/cells/cells.css"></head><body id="top" data-dist="edits"><a class="skip" href="#article">Skip to article</a>
+<div role="banner" class="dc-head dc-net dc-flow"><div class="dc-line dc-wrap"><a class="dc-brand" aria-label="dist.net home" href="/"><svg aria-hidden="true" class="dc-logo" viewBox="0 0 506 118"><g transform="scale(.28)"><path d="M52 65C94 39 163 35 216 54C280 77 319 134 319 205C319 282 274 338 211 357C153 375 90 369 49 341M672 65C632 39 563 35 510 54C443 77 401 133 401 205C401 281 448 337 511 357C566 375 626 369 664 341" fill="none" stroke="#fff9ef" stroke-width="74" stroke-linecap="round"></path><circle cx="766" cy="356" r="40" fill="#ff334f"></circle></g><g stroke="#fff9ef" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"><path transform="translate(236 6)" d="M7.5 96.5V7.5L75.5 96.5V7.5"></path><path transform="translate(338 6)" d="M60.5 7.5H7.5V96.5H60.5M8 52H54.5"></path><path transform="translate(425 6)" d="M7.5 7.5H70.5M39 7.5V96.5"></path></g></svg></a>
+ <button id="dc-toggle" aria-label="Open menu" aria-controls="dc-nav" aria-expanded="false"><svg class="dc-icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h20M2 16h20"></path></svg></button>
+ <nav id="dc-nav" aria-label="Main"><a href="/cells/">Cells</a><a href="/labs/the/">THE</a><a href="/cells/#android">Android</a><a href="/the/#films">Films</a><a href="/blueprints/">Blueprints</a><details id="dc-sites"><summary><svg class="dc-icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20"></path></svg> Sites <svg class="dc-icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></summary><div><a href="https://dist.us/"><b>dist.us</b><span>DIST USA</span><svg class="dc-icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"></path></svg></a><a href="/" aria-current="true"><b>dist.net</b><span>Global network</span><i aria-label="Current site"></i></a><a href="https://dist.org/"><b>dist.org</b><span>Education &amp; community</span><svg class="dc-icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"></path></svg></a></div></details></nav></div>
+ <nav class="dc-secondary dc-wrap" aria-label="Section navigation"><a href="/labs/the/#library">THE cells</a><a href="/the/reversible/">Concept</a><a href="/the/reversible/storage/">Architecture</a></nav></div>
+<main><div class="hero"><div class="wrap hero-grid">
+<div class="intro"><div class="eyebrow">THE &nbsp; / &nbsp; Reversible interfaces</div>
+<h1>Put the water back. <em>Keep the title.</em></h1>
+<p>You flipped the picture, added a title, then moved the start half a second earlier. Try putting the lake right side up. What happens to the other two edits?</p>
+<a class="watch" href="#film">Watch film · 0:34 &nbsp; ↓</a><a class="jump" href="#article">Read the concept &nbsp; ↓</a><span class="minutes">8 min read</span></div>
+<section id="demo" aria-label="Try reversing an edit">
+ <div class="shot" id="shot"><img src="/the/reversible/last-light.jpg" width="1280" height="720" alt="An upside-down lake and sailboat at sunset"><i>Last Light</i>
+ <span class="state">Cut A</span><span class="mark">IN &nbsp; 00:07.500</span></div>
+ <div id="experiment" hidden="">
+ <div class="track" aria-label="Review decisions" role="group">
+ <button type="button" data-step="0" aria-pressed="false"><span>01</span>Mark</button><button type="button" data-step="1" aria-pressed="false"><span>02</span>Flip</button><button type="button" data-step="2" aria-pressed="false"><span>03</span>Title</button><button type="button" data-step="3" aria-pressed="true"><span>04</span>Timing</button><button type="button" data-step="4" aria-pressed="false" hidden=""><span>05</span>Restore</button>
+ </div>
+ <div class="controls"><div class="can"><button type="button" id="undo">Undo just the flip</button><button type="button" id="both" hidden="">Keep both</button><button type="button" id="again" hidden="">Start over</button></div>
+ <div id="status" role="status" aria-live="polite">The lake is upside down. The title and timing came later.</div></div>
+ </div>
+ <noscript>Enable JavaScript to try the edit, or follow the five decisions in the article below.</noscript>
+ </section>
+</div></div>
+<div id="article" class="wrap reading"><aside><nav aria-label="Contents"><div class="eyebrow">In this concept</div><a href="#last-light"><small>01</small>The opening shot</a><a href="#confidence"><small>02</small>Confidence to explore</a><a href="#history"><small>03</small>Touch and history</a><a href="#time"><small>04</small>The arrow of time</a><a href="#consequences"><small>05</small>Real consequences</a><a href="#retention"><small>06</small>What to keep</a><a href="#test"><small>07</small>The first test</a><a href="/the/reversible/storage/" class="sibling">Compare databases &nbsp; →</a></nav></aside>
+<article><section id="film" class="shortfilm" aria-label="Change Your Mind">
+<div class="eyebrow">THE &nbsp; / &nbsp; Concept film &nbsp; · &nbsp; 0:34</div>
+<h2>Change your mind. Keep your work.</h2>
+<video controls="" playsinline="" preload="none" poster="/assets/the-16/change-wide.jpg" aria-label="Change Your Mind with Bro.Ross">
+<source src="/assets/the-16/change-portrait.mp4" media="(orientation: portrait)" type="video/mp4">
+<source src="/assets/the-16/change-wide.mp4" type="video/mp4">
+<track kind="captions" src="/assets/the-16/change.en.vtt" srclang="en" label="English">
+<a href="/assets/the-16/change-wide.mp4">Watch the film</a></video></section><h2 id="last-light">The opening shot</h2>
+<p>You’re cutting the opening of <em>Last Light</em>. You mark the boat at eight seconds. An assistant named AIMEe suggests opening upside down so the lake looks like the sky. You try it. You like it enough to spend the next half hour getting the title right. A second assistant, CHADbb, suggests moving the mark half a second earlier. You do.</p>
+<p>Then you decide the water belongs at the bottom.</p>
+<p>You touch the lake and say, <strong>“Put that back the way it was.”</strong></p>
+<p>The picture turns upright. The lettering stays exactly where you put it. The mark still reads 7.500 seconds. A small control under your finger lets you look at the other version again. In the proposed interface, your music keeps playing.</p>
+<p><strong>THE remembers the order so you can talk about the decision.</strong></p>
+<h2 id="confidence">What we want people to feel</h2>
+<p>When someone says “What if…”, they should already be halfway through trying the idea. They should never have to stop first to make a safety copy, remember a filename or wonder what else an assistant will change.</p>
+<p>The first measure of success is whether the person is willing to try a second idea on something they care about. The second is whether they can get back without help. Shneiderman made the connection between easy reversal and the confidence to explore. THE extends that principle to work shared with AI, across tools and over time. <a href="https://www.cs.umd.edu/users/ben/goldenrules.html">Eight Golden Rules of Interface Design</a></p>
+<h2 id="history">Time belongs to the thing you touch</h2>
+<p>Touch the picture to explore its edits. Touch the lettering to explore the words. Touch empty space to recall the whole arrangement. The same language works with a mouse, keyboard, voice or an air gesture.</p>
+<table>
+<thead>
+<tr>
+<th scope="col">You say</th>
+<th scope="col">THE does</th>
+<th scope="col">What stays put</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-h="You say">“Show me before.”</td>
+<td data-h="THE does">Temporarily show the previous state of the selection. Release or press Escape to leave.</td>
+<td data-h="What stays put">The current cut and its history.</td>
+</tr>
+<tr>
+<td data-h="You say">“Just undo the flip.”</td>
+<td data-h="THE does">Preview the picture upright. Keep the change as a new revision.</td>
+<td data-h="What stays put">The title, opening mark and unrelated edits.</td>
+</tr>
+<tr>
+<td data-h="You say">“Try it both ways.”</td>
+<td data-h="THE does">Start a separate cut from the chosen moment. Give each cut a readable name.</td>
+<td data-h="What stays put">The original cut remains available.</td>
+</tr>
+<tr>
+<td data-h="You say">“Take me back to when we were reading about the sunset.”</td>
+<td data-h="THE does">Show the article, highlighted passage, film position and layout together, where retained.</td>
+<td data-h="What stays put">The current workspace remains one action away.</td>
+</tr>
+<tr>
+<td data-h="You say">“Bring just that sentence here.”</td>
+<td data-h="THE does">Copy the passage and its source reference into today’s canvas.</td>
+<td data-h="What stays put">Everything else stays in the past.</td>
+</tr>
+<tr>
+<td data-h="You say">“What did AIMEe change?”</td>
+<td data-h="THE does">Show proposals, accepted changes and the person who accepted each one.</td>
+<td data-h="What stays put">An unaccepted suggestion never becomes an edit.</td>
+</tr>
+</tbody></table>
+<p><strong>Keep two kinds of time apart.</strong> Dragging the film playhead chooses <em>when in the film</em>. Opening the history of a mark chooses <em>when you edited that mark</em>. Put the two labels next to their controls. The film might say <strong>00:07.500</strong> while the edit says <strong>Tuesday · 3:42 pm</strong>. A history gesture should never accidentally seek a playing film.</p>
+<h3>One gesture, one decision</h3>
+<p>Press and hold a selected object to peek. Move across earlier decisions, with one tactile tick per meaningful change when feedback is available. Lift to return. A visible <strong>Keep this change</strong> command commits the preview. <strong>Keep both</strong> starts another cut. Keyboard users get the same actions through a History control, arrow keys, Escape and labeled buttons. A dropped hand signal cancels the preview.</p>
+<p>Dragging a title across the picture counts as one move. The hundreds of coordinates along the way are disposable. An AI request that changes five things gets one named entry that expands into five changes. The person can reverse the whole request or inspect one part.</p>
+<h3>When a simple undo would be wrong</h3>
+<p>Suppose you pinned a label to the boat after flipping the scene. The boat will move when the picture turns upright. A fixed title can stay put. The pin needs a decision.</p>
+<p>THE previews the result and asks, <strong>“The boat will move. Should the label follow it?”</strong> You can follow the boat, keep the label at its screen position or leave this cut alone and try another. If the boat cannot be located reliably, THE shows the two placements for you to choose between.</p>
+<p>The same rule applies to words. Reversing a paragraph rewrite can strand a later comment. Show its original sentence alongside the proposed destination. Keep the comment recoverable even if the sentence disappears.</p>
+<h2 id="time">The arrow of time</h2>
+<p>A camera can play a wave backward. It cannot put the water back in the ocean. THE can let you move freely among recorded states while the record of what happened continues forward.</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Decision</th>
+<th scope="col">Picture</th>
+<th scope="col">Title layer</th>
+<th scope="col">Opening mark</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-h="Decision">1 · Mark the boat</td>
+<td data-h="Picture">Upright</td>
+<td data-h="Title layer">None</td>
+<td data-h="Opening mark">8.000 s</td>
+</tr>
+<tr>
+<td data-h="Decision">2 · Accept AIMEe’s flip</td>
+<td data-h="Picture">Inverted</td>
+<td data-h="Title layer">None</td>
+<td data-h="Opening mark">8.000 s</td>
+</tr>
+<tr>
+<td data-h="Decision">3 · Set the title</td>
+<td data-h="Picture">Inverted</td>
+<td data-h="Title layer">Last Light</td>
+<td data-h="Opening mark">8.000 s</td>
+</tr>
+<tr>
+<td data-h="Decision">4 · Move the mark</td>
+<td data-h="Picture">Inverted</td>
+<td data-h="Title layer">Last Light</td>
+<td data-h="Opening mark">7.500 s</td>
+</tr>
+<tr>
+<td data-h="Decision"><strong>5 · Reverse decision 2</strong></td>
+<td data-h="Picture"><strong>Upright</strong></td>
+<td data-h="Title layer"><strong>Last Light</strong></td>
+<td data-h="Opening mark"><strong>7.500 s</strong></td>
+</tr>
+</tbody></table>
+<p>Going back to decision 1 would lose two things you wanted to keep. Decision 5 creates a combination that <strong>never existed before</strong>. This is why a reversible interface needs more than a row of saved versions. It needs to know what each action meant and which later decisions rely on it.</p>
+<p>This is the useful part of the thermodynamics analogy. Keeping options open costs something. It takes space to retain an original, work to describe a change and care to preserve a readable copy. An image of the finished film cannot tell us what the editor discarded. THE must keep the pieces needed to reconstruct a choice while it still has them.</p>
+<h3>Remember what we believed, too</h3>
+<p>On Monday you identify the sailor as Sam. On Thursday you learn it was Jo. THE records the correction and its source. Both questions below deserve accurate answers.</p>
+<ul>
+<li><strong>“Who did we think it was when we made Monday’s cut?”</strong> Sam, according to the note attached to that cut.</li>
+<li><strong>“Who do we now think appears in Monday’s footage?”</strong> Jo, according to Thursday’s correction.</li>
+</ul>
+<p>The original credit remains visible in the historical cut. A corrected export is a new artifact. If that film went out on Monday, THE can find which releases need attention. It cannot rewrite what an audience already saw.</p>
+<h2 id="consequences">The line between trying and doing</h2>
+<table>
+<thead>
+<tr>
+<th scope="col">Where the action lands</th>
+<th scope="col">What the interface can honestly offer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-h="Where the action lands">Canvas, draft, playback, arrangement</td>
+<td data-h="What the interface can honestly offer">Preview, change, undo, redo or keep both. Pause moving media if the person is comparing frames.</td>
+</tr>
+<tr>
+<td data-h="Where the action lands">AI suggestion</td>
+<td data-h="What the interface can honestly offer">Save the proposed difference against the exact revision it saw. Let a person accept, edit or dismiss it. If the canvas moves on, show it beside the original selection.</td>
+</tr>
+<tr>
+<td data-h="Where the action lands">Shared work</td>
+<td data-h="What the interface can honestly offer">Reverse my contribution against the latest agreed state. Preserve other people’s edits and ask about dependencies.</td>
+</tr>
+<tr>
+<td data-h="Where the action lands">Scheduled release</td>
+<td data-h="What the interface can honestly offer">Offer cancellation while the destination still accepts it. Show the confirmed outcome.</td>
+</tr>
+<tr>
+<td data-h="Where the action lands">Published post, sent message, purchase, real device</td>
+<td data-h="What the interface can honestly offer">Show the destination and consequence before acting. Offer only available remedies afterward, such as unpublishing or requesting a return. An old receipt cannot undo a real event.</td>
+</tr>
+</tbody></table>
+<p>Imagine returning to a reel just before it was published. The draft can look exactly as it did then. A small status line still says <strong>“Published on Monday.”</strong> Viewing history must never send, purchase, publish, repeat an agent call or operate a device.</p>
+<h2 id="retention">What deserves to last</h2>
+<p>The promise is <strong>no silent loss of work you chose to keep</strong>. A permanent record of everything a person did would make exploration feel less safe.</p>
+<ul>
+<li><strong>In the moment</strong> — Pointer movement, trial gestures, rejected previews and raw microphone input stay transient by default. A private session can end without joining project history.</li>
+<li><strong>In a saved project</strong> — Keep accepted edits, links between objects, explicit marks, attribution and the exact source versions needed for reconstruction. Ask before retaining personal media. Label a reference-only file so the person knows what will happen if it moves.</li>
+<li><strong>In personal memory</strong> — “Remember this about me” is a separate choice. Correcting a preference changes future behavior. Restoring last year’s canvas must never restore last year’s permissions.</li>
+<li><strong>When I want something gone</strong> — “Remove from this cut” is reversible. “Forget everywhere I control” shows the scope, affected cuts, copies and retention limits before confirmation. Purge or retire protected content and derived copies. Show where a gap remains and which external copies are outside THE’s control.</li>
+</ul>
+<p>For saved work, distinguish <strong>Saved here</strong>, <strong>Backed up</strong> and <strong>Source missing</strong>. A database entry that points to a vanished movie cannot play it. An intact history on one failed disk cannot rescue itself.</p>
+<h2 id="test">The first thing to build</h2>
+<p>Build one scene on the local canvas. Let a person mark the boat, flip the image, set a title, adjust the mark and reverse just the flip. Then introduce the pinned label. Introduce the assistants once those actions work by hand.</p>
+<p>In a usability session, ask someone to put the water back and keep the title. Do not mention undo or history. Watch where they reach. Then ask them to recover the inverted version, keep both openings and explain which version would be published. Repeat after closing and reopening the project. Record lost edits, unintended plays, unexpected sends, time to recover and whether the person can explain the outcome.</p>
+<p><strong>The test that matters</strong> — Someone can say “Actually, I liked the other one,” even three months later, and see exactly what “the other one” was.</p>
+<a class="next" href="/the/reversible/storage/"><span class="eyebrow">The architecture</span><strong>Which database should remember THE? &nbsp; →</strong></a></article></div>
+</main><aside class="dc-encore" aria-label="Keep exploring"><div class="dc-wrap"><a href="/cells/#analog"><img width="112" height="88" loading="lazy" src="/assets/cells/cell.webp" alt=""><span><small>Analog</small>Mix two <em>inputs</em></span><i aria-hidden="true">↗</i></a><a href="/labs/the/endlist/"><img width="112" height="88" loading="lazy" src="/labs/the/art/endlist.jpg" alt=""><span><small>Endlist</small>Follow an <em>idea</em></span><i aria-hidden="true">↗</i></a></div></aside><div class="dc-foot dc-net" role="contentinfo"><div class="dc-wrap"><div class="dc-id"><a class="dc-brand" aria-label="dist.net home" href="/"><svg aria-hidden="true" class="dc-logo" viewBox="0 0 506 118"><g transform="scale(.28)"><path d="M52 65C94 39 163 35 216 54C280 77 319 134 319 205C319 282 274 338 211 357C153 375 90 369 49 341M672 65C632 39 563 35 510 54C443 77 401 133 401 205C401 281 448 337 511 357C566 375 626 369 664 341" fill="none" stroke="#fff9ef" stroke-width="74" stroke-linecap="round"></path><circle cx="766" cy="356" r="40" fill="#ff334f"></circle></g><g stroke="#fff9ef" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"><path transform="translate(236 6)" d="M7.5 96.5V7.5L75.5 96.5V7.5"></path><path transform="translate(338 6)" d="M60.5 7.5H7.5V96.5H60.5M8 52H54.5"></path><path transform="translate(425 6)" d="M7.5 7.5H70.5M39 7.5V96.5"></path></g></svg></a><span>Distribution. Intelligence. Science. Technology.</span></div>
+ <nav aria-label="Explore dist.net" class="dc-map"><a href="/cells/">Cells</a><a href="/cells/#android">Android</a><a href="/labs/the/endlist/">Endlist</a><a href="/labs/the/">THE</a><a href="/labs/freight-desk/">Freight Desk</a><a href="/the/canvas/">Canvas</a><a href="/the/canvas/#touch">Touch</a><a href="/the/reversible/">Reversible interfaces</a><a href="/the/peppering/">Peppering</a><a href="/the/#films">Films</a><a href="/blueprints/">Blueprints</a><a href="/#focus">About</a></nav>
+ <nav class="dc-domains" aria-label="DIST CORP websites"><a href="https://dist.us/">dist.us<small>DIST USA</small><svg class="dc-icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"></path></svg></a><a href="/">dist.net<small>Global network</small><svg class="dc-icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></a><a href="https://dist.org/">dist.org<small>Education &amp; community</small><svg class="dc-icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"></path></svg></a></nav>
+ <div class="dc-base"><span>DIST Network · Global network of DIST CORP. THE is a prototype in development.</span>
+ <a href="https://github.com/dist/development">Development on GitHub <svg class="dc-icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"></path></svg></a><a href="#top">Back to top ↑</a></div></div></div>
+</body></html>

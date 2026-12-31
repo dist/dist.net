@@ -1,0 +1,49 @@
+{
+  "id": "return-point",
+  "title": "A place to return to",
+  "question": "Where were you before you followed that link?",
+  "notes": [
+    {
+      "by": "Viewer",
+      "body": "Mark a moment at 0:05. Look up the sunset, then return. The useful test is whether the film lands on the moment you picked."
+    },
+    {
+      "by": "Reader",
+      "body": "Two different lists can lead to this page. Keeping the list in the address lets me return to the same place in the same reading order."
+    }
+  ],
+  "links": [
+    {
+      "id": "last-light",
+      "title": "Last Light"
+    },
+    {
+      "id": "rose-window",
+      "title": "The rose window"
+    }
+  ],
+  "source": {
+    "label": "Mark a moment on the canvas",
+    "url": "https://dist.net/the/canvas/"
+  },
+  "backlinks": [
+    {
+      "id": "last-light",
+      "title": "Last Light"
+    },
+    {
+      "id": "edit-history",
+      "title": "A record of changes"
+    }
+  ],
+  "lists": [
+    {
+      "id": "film",
+      "title": "Inside a film"
+    },
+    {
+      "id": "code",
+      "title": "Inside a program"
+    }
+  ]
+}

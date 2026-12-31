@@ -1,0 +1,22 @@
+{
+  "id": "code",
+  "title": "Inside a program",
+  "topics": [
+    {
+      "id": "rose-window",
+      "title": "The rose window"
+    },
+    {
+      "id": "selective-undo",
+      "title": "Selective undo"
+    },
+    {
+      "id": "edit-history",
+      "title": "A record of changes"
+    },
+    {
+      "id": "return-point",
+      "title": "A place to return to"
+    }
+  ]
+}

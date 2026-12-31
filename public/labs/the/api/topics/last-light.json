@@ -1,0 +1,41 @@
+{
+  "id": "last-light",
+  "title": "Last Light",
+  "question": "What should stay put when you turn a lake right side up?",
+  "notes": [
+    {
+      "by": "Film editor",
+      "body": "The lake is upside down. Flip it back. The title still reads Last Light, and the cut still opens at 00:07.500. Those were separate decisions."
+    },
+    {
+      "by": "Viewer",
+      "body": "I want to keep both cuts long enough to watch the reflection change. Give me a way back to the frame where they differ."
+    }
+  ],
+  "links": [
+    {
+      "id": "selective-undo",
+      "title": "Selective undo"
+    },
+    {
+      "id": "return-point",
+      "title": "A place to return to"
+    }
+  ],
+  "source": {
+    "label": "Try the two cuts in THE",
+    "url": "https://dist.net/the/reversible/"
+  },
+  "backlinks": [
+    {
+      "id": "return-point",
+      "title": "A place to return to"
+    }
+  ],
+  "lists": [
+    {
+      "id": "film",
+      "title": "Inside a film"
+    }
+  ]
+}
