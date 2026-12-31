@@ -7,11 +7,6 @@
   const names={en:'English',clj:'Clojure',math:'Math',text:'Plain text'}
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
   const buttons=Array.from(document.querySelectorAll('[data-example]'))
-  for(let i=0;!canvas && i<7;i++) {
-    const ring=document.createElementNS('http://www.w3.org/2000/svg','ellipse')
-    for (const [k,v] of Object.entries({cx:24,cy:24,rx:9,ry:22,transform:'rotate('+i*180/7+' 24 24)'})) ring.setAttribute(k,v)
-    $('emblem').append(ring)
-  }
 
   let composing=false, playing=false, timer, original, feedback
   const scroll=()=>{ $('glyphs').style.transform='translateX('+(-field.scrollLeft)+'px)' }

@@ -1,0 +1,75 @@
+/* The brand and card labels sit outside the source artwork. */
+.the-knot{display:inline-block;width:1.12em;height:1.12em;margin-right:.45em;vertical-align:-.21em}
+.dc-tag .the-knot,.eyebrow .the-knot{width:1.7em;height:1.7em;vertical-align:-.5em;flex:none}
+.dc-tag .the-knot{margin-right:0}
+#labs.lab-strip .the-knot{display:inline-block;width:.92em;height:.92em;vertical-align:-.09em;margin-right:.28em}
+.cell-sleeve{position:relative;display:block;container-type:inline-size;isolation:isolate;aspect-ratio:16/9;overflow:hidden}
+.lab-body .project .cell-sleeve{margin:0 -22px 19px}
+.lab-body .project .cell-sleeve img,.dc-net-home #projects .dc-poster .cell-sleeve img{display:block;width:100%;height:100%;margin:0;object-fit:contain;transform:none}
+.dc-net-home #projects .dc-poster:has(.cell-sleeve){aspect-ratio:16/9}
+.cell-sleeve:after{
+  content:attr(data-cell);white-space:pre;box-sizing:border-box;
+  position:absolute;z-index:2;top:2.2cqw;left:2.4cqw;
+  background:#0a0822 url(loop.svg) 1.35cqw center / 4.1cqw 4.1cqw no-repeat;
+  border-radius:1.3cqw;color:#f4f2ff;text-align:left;
+  padding:0 1.65cqw 0 6.5cqw;font:650 2.7cqw/6.2cqw DCBody,system-ui,sans-serif;
+  letter-spacing:.065em;pointer-events:none;
+}
+.lab-body #the.product.the {
+  --accent:#bdabff;
+  background:radial-gradient(ellipse 54% 80% at 74% 52%,#17113d,transparent),#07061d;
+  color:#f5f3ff;
+}
+.lab-body #the .words p{color:#d8d4ef}
+.lab-body #the .words :is(h1,h2){color:#f4f2ff;letter-spacing:-.074em}
+.lab-body #the .words :is(h1,h2) em{color:#af97ff}
+.lab-body #the .words .tag,.lab-body #the .release a,.lab-body #the .more{color:#a6c4ff}
+.lab-body #the .words .major{background:#bfabff;color:#0a0720}
+.lab-body #the .words .major:hover{background:#e0d8ff}
+.lab-body #the .alt{color:#f3f2ff}
+.lab-body #the .screen.the{background:radial-gradient(ellipse at 65% 50%,#191341,#07061d 82%)}
+.lab-body .choice[data-value=the]{--accent:#bfabff}
+.lab-body #the .screen.the:before{display:none}
+.lab-body #the .screen.the .backdrop{
+  object-fit:contain;object-position:center;mix-blend-mode:screen;
+  width:164%;left:-32%;opacity:.98;max-width:none;mask-image:linear-gradient(90deg,transparent 20%,black 33%);
+}
+.lab-body #the .device{background:#0a0820;border-color:#121023}
+.lab-body #the .nf-phone{background:#0f0b29}
+body.lab-body #the .nf-phone img.the-knot{width:11cqw;height:11cqw;object-fit:contain;margin-right:2.2cqw}
+.lab-body #the .nf-phone em,.lab-body #the .nf-phone :is(span,small){color:#c1b4ff}
+.lab-body #the .nf-phone .nf-note{background:#33295a}
+.lab-body #the .nf-ticks{background:linear-gradient(90deg,transparent 35%,#0f0b29b5 35%),repeating-linear-gradient(90deg,#b0abff 0 1px,transparent 1px 2cqw)}
+.lab-body .feature.the-inside{background:#090725;--accent:#a6c4ff}
+.lab-body .feature.the-inside img{width:91%;left:22%;object-fit:contain;mix-blend-mode:screen}
+.lab-body .feature.the-inside:after{background:linear-gradient(25deg,#08071d 6%,#090725da 34%,transparent 78%)}
+body.lab-body[data-dist=library]{--accent:#b8a8ff;background:#09081c}
+body.lab-body[data-dist=library] main>.product#the .words{pointer-events:none}
+body.lab-body[data-dist=library] main>.product#the .words :is(a,p,h1,.tag){pointer-events:auto}
+body.lab-body[data-dist=library] main>.product#the .words h1{width:fit-content}
+#the .weave-art{
+  position:absolute;right:1.6%;top:54%;transform:translateY(-50%);isolation:isolate;
+  width:min(57vw,1050px);aspect-ratio:960/648;mix-blend-mode:screen;
+}
+#the .weave-art img,#the .weave-art canvas{
+  position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;pointer-events:none;
+}
+#the .weave-art button:not([hidden]){
+  display:grid;place-items:center;width:46px;height:46px;border:1px solid #aea8ef77;
+  color:#e2deff;border-radius:50%;position:absolute;right:8.5%;bottom:2%;
+  cursor:pointer;padding:0;background:#0c0a20;
+}
+#the .weave-art button:hover{background:#af8cff24}
+#the .weave-art button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+#the .weave-art button[data-paused] svg{fill:currentColor;stroke:none}
+@media(min-width:1800px){
+  #the .weave-art{right:calc(50% - 858px)}
+}
+@media(max-width:850px){
+  body.lab-body[data-dist=library] main>.product#the{display:flex;flex-direction:column;align-items:center;padding-top:72px}
+  #the .weave-art{position:relative;order:-1;top:auto;right:auto;transform:none;width:min(110vw,690px)}
+  #the .weave-art button:not([hidden]){right:max(10%,(100% - 100vw + 42px)/2);bottom:5%}
+  body.lab-body[data-dist=library] main>.product#the .words{padding:9px 0 28px}
+  body.lab-body[data-dist=library] main>.product#the h1{margin:12px 0}
+  .lab-body #the .screen.the .backdrop{width:130%;left:-15%;object-fit:cover;mask-image:linear-gradient(transparent,black 17%)}
+}
