@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://dist.net/blueprints/</loc></url>
-<url><loc>https://dist.net/blueprints/template/</loc></url>
+<url><loc>https://dist.net/prints/</loc></url>
+<url><loc>https://dist.net/prints/template/</loc></url>
 <url><loc>https://dist.net/</loc></url>
 <url><loc>https://dist.net/the/canvas/</loc></url>
 <url><loc>https://dist.net/the/</loc></url>
@@ -24,4 +24,5 @@
 <url><loc>https://dist.net/labs/the/clojasm/Canvas.html</loc></url>
 <url><loc>https://dist.net/labs/the/wiki/joe/</loc></url>
 <url><loc>https://dist.net/labs/the/voices/</loc></url>
+<url><loc>https://dist.net/slides/</loc></url>
 </urlset>

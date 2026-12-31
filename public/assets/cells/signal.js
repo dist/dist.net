@@ -94,7 +94,7 @@
       try{
         const values=Object.fromEntries(knobs.map(id=>[id,params.has(id)?Number(params.get(id)):NaN]))
         apply({...values,cells:params.get('cells').split(',').filter(Boolean)})
-      }catch{el('message').value='These settings could not be opened. Try a saved Cells blueprint.'}
+      }catch{el('message').value='These settings could not be opened. Try a saved Cells Print.'}
     }
   }
   for(const b of cells)b.onclick=()=>{
@@ -102,7 +102,7 @@
     update()
   }
   for(const name of knobs)el(name).oninput=update
-  el('export').onclick=()=>{
+  function buildPrint(){
     const settings=config()
     const url=new URL('/cells/',location.origin)
     url.search=new URLSearchParams({...settings,cells:settings.cells.join(',')})
@@ -115,12 +115,23 @@
         limitations:['Browser simulation. No measured hardware. Network links operate between browser tabs.']},
       replication_steps:['Open '+url.href],references:[url.href],contributors:[],license:'To be selected by the author',
       dist_cells:settings}
+    return draft
+  }
+  const playSlides=el('slides')
+  if(playSlides)playSlides.onclick=()=>{
+    try{
+      sessionStorage.setItem('dist.cells.slides',JSON.stringify(buildPrint()))
+      location.assign('/slides/#cells')
+    }catch{el('message').value='Save your Print, then open the file in Slides.'}
+  }
+  el('export').onclick=()=>{
+    const draft=buildPrint()
     const link=document.createElement('a')
     link.href=URL.createObjectURL(new Blob([JSON.stringify(draft,null,2)+'\n'],{type:'application/json'}))
-    link.download='DIST-Cells.json'
+    link.download='DIST-Cells-Print.json'
     link.click()
     setTimeout(()=>URL.revokeObjectURL(link.href),8000)
-    el('message').value='Blueprint prepared. Open the JSON file here to bring this setup back.'
+    el('message').value='Print prepared. Open the JSON file here to bring this setup back.'
   }
   el('restore').onclick=()=>el('file').click()
   el('file').onchange=async()=>{
@@ -132,8 +143,8 @@
       const data=JSON.parse(await file.text())
       if(data.format!=='dist-blueprint-draft'||data.version!=='0.1')throw Error()
       apply(data.dist_cells)
-      el('message').value='Signal restored from your blueprint.'
-    }catch{el('message').value='Choose a JSON blueprint saved from this signal demo.'}
+      el('message').value='Signal restored from your Print.'
+    }catch{el('message').value='Choose a JSON Print saved from this signal demo.'}
   }
   window.addEventListener('hashchange',openPreset)
   window.addEventListener('pagehide',()=>listen(false))
