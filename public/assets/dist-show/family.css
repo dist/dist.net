@@ -1,15 +1,15 @@
 @font-face{font-family:DistItalic;src:url(italic.woff2) format("woff2");font-style:italic;font-weight:100 900;font-display:swap}
 [data-dist]{--cream:#fff6e7;--ink:#1c1320;--coral:#ff6756;--orchid:#f7baf5;--mint:#c4fd71;--chili:#e63b21}
 [data-dist] main :is(h1,h2) em,.dc-encore em,[data-dist=films] .headline h1 span{font-family:DistItalic,Georgia,serif;font-style:italic;font-weight:520;letter-spacing:-.065em}
-[data-dist] #dc-nav>a{letter-spacing:-.025em}
+
 [data-dist=blueprint] .dc-head,[data-dist=template] .dc-head{background:linear-gradient(#04132fbf,#04132f65);text-shadow:0 1px 5px #051334}
 [data-dist=blueprint] .subhead p,[data-dist=template] .subhead p{text-shadow:0 1px 5px #031132}
 [data-dist] #dc-nav>a[aria-current]{text-underline-offset:7px;text-decoration:underline;text-decoration-thickness:2px}
 [data-dist] .dc-head:not(.dc-flow){background:linear-gradient(#06031290,transparent)}
 [data-dist] .dc-foot{background:#110c15;--dc-violet:#ffbc7e}
 [data-dist] .dc-foot .dc-base{color:#d4cbd8}
-[data-dist] .dc-head .dc-brand{transition:scale .22s}
-[data-dist] .dc-head .dc-brand:hover{scale:1.06}
+
+
 [data-dist] .dc-foot .dc-domains a{transition:color .2s}
 .dc-encore{display:block;position:relative;z-index:1;width:100%;background:#1d1122;color:#fff5ed;border-top:1px solid #fff3;margin:0;padding:0;font:500 16px/1.2 DCBody,Arial,sans-serif}
 .dc-encore .dc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:5vw;padding-block:clamp(22px,3vw,58px)}
@@ -131,7 +131,7 @@ body.lab-body{--purple:#ecbcff;background:#110c19;--dim:#d5ccde}
 :is([data-dist=blueprint],[data-dist=template]) .subhead p{font-family:DCBody,sans-serif;color:white}
 :is([data-dist=blueprint],[data-dist=template]) .section{background:#101632}
 :is([data-dist=blueprint],[data-dist=template]) .kicker{color:#d2fc81}
-@media(max-width:1100px) and (min-width:851px){[data-dist] #dc-nav{gap:19px;font-size:15px}}
+@media(max-width:1100px) and (min-width:851px){[data-dist] .dc-head #dc-nav{gap:clamp(12px,1.8vw,19px);font-size:16px}}
 @media(max-width:850px){
  .dc-encore .dc-wrap{grid-template-columns:1fr;gap:20px}
  .dc-encore a img{width:20%;max-width:125px}
